@@ -6,6 +6,10 @@
 
 This documentation guides you through the setup and configuration of a virtualized network environment using Proxmox VE, as part of the Network Administration lab course.
 
+
+***
+
+
 ## Infrastructure Overview
 
 The diagram below illustrates the target network infrastructure you will build.
@@ -419,5 +423,11 @@ And now we can install and use our VM :
 Once installed, the VM should automatically get an IP address from our pfSense DHCP server (in the 10.22.0.0/24 range) and have full access to the internet.
 
 
+
+***
+
+
 Sources : 
 *1 : File Labo1-discovery.pdf
+
+_Note: Gemini was used to assist with spelling and syntax review for this documentation._

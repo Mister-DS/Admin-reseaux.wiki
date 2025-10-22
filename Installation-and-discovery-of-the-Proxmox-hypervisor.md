@@ -167,65 +167,134 @@ Description: We add a description, such as `VM_Network`.
 
 <img width="1670" height="376" alt="image" src="https://github.com/user-attachments/assets/6586c81f-8d80-4b9f-8ac5-c6129c2dd7c8" />
 
-After, go back to Interfaces > Assignments and add a new interface : 
+1. Assign Interface: We navigate back to the Interfaces > Assignments tab. We see our new VLAN (VLAN 220 on VMNet) listed as an available network port. We click Add to assign it as a new interface, which is named OPT2 by default.
 
 <img width="1630" height="689" alt="image" src="https://github.com/user-attachments/assets/1abeae62-c3b1-46eb-b9dc-3e936c80e672" />
 
-Here, we allow : 
-- WAN
-- LAN
-- VMNets 
-- And OPT2
-For configure OPT2, enable it and give an ip in the 10.GID.0.0/24 (`here : 10.22.0.254/24`)
+2. Configure Interface: We click on the new OPT2 interface to configure it.
+
+* We check the Enable box to enable the interface.
+
+* We set IPv4 Configuration Type to Static IPv4.
+
+* We assign the IPv4 Address: 10.22.0.254 with a /24 subnet mask.
 
 <img width="1888" height="998" alt="image" src="https://github.com/user-attachments/assets/2903dbb2-2cd0-4bea-8d69-84d2ce9066a6" />
 
-### !! Don't forget to save and apply the changes !!
+3. Apply Changes: We Save the configuration and then click Apply Changes when prompted to make the new interface active.
 
-Now we need to create rules on the new interface. For that, go on Firewall > Rules 
+### Firewall Rule
+
+To allow traffic from our new VLAN, we must create a firewall rule.
+
+1. Navigate to Firewall > Rules and select the OPT2 tab.
+
+2. Click Add to create a new rule with the following settings:
+
+* Action: `Pass`
+
+* Interface: `OPT2`
+
+* Protocol: `Any`
+
+* Source: `Any`
+
+* Destination: `Any`
+
+* Description: `Allow all traffic from VMNet`
 
 <img width="1414" height="513" alt="image" src="https://github.com/user-attachments/assets/4532517e-1efd-4157-86b6-36f00231e53e" />
 
+3. Save the rule and click Apply Changes when prompted.
 
-### !! Don't forget to save and apply the changes !!
 
 If you have a good configuration, you can : 
 - Reach your management IP from the jump server 
 - You have access to the internet on your Proxmox 
 - The vlan configuration will be validated later
 
-After we enable DHCP on OPT2. Go on Services > DHCP Server, select OPT2 and enable the DHCP : 
+### DHCP Server Configuration
+
+To automatically assign IP addresses to the virtual machines on our OPT2 network, we enable the DHCP server.
+
+1. Navigate to `Services > DHCP Server` and select the **OPT2** tab.
+
+2. Check the box to `Enable DHCP server` on **OPT2** interface.
+
+3. Set the Subnet to `10.22.0.0` and the Subnet mask to `/24`.
+
+4. Define an **Address Pool Range** for the **DHCP leases** (e.g., `10.22.0.50` to `10.22.0.100`).
 
 <img width="1486" height="958" alt="image" src="https://github.com/user-attachments/assets/105c4589-ea1c-49e0-ac0e-e2492dc99385" />
 
-## Your firewall is ready ! 
+5. Save the configuration and Apply Changes when prompted.
 
-# Network In proxmox : 
+### Your firewall is now ready ! 
 
-Proxmox is a hypervisor, and he's responsible for the interconnecting the virtual machines with each other and external network. For this, we used Linux Bridge. 
+## Network In proxmox : 
 
-Linux Bridge is a virtual switch, and when you connect the interface of a VM to this, it's like plugging a cable into a switch.
+Proxmox VE is a hypervisor, and one of its responsibilities is to interconnect virtual machines with each other and with the external network. In this lab, we will only use the Linux Bridge.
+
+A Linux Bridge is essentially a virtual switch. When you connect a virtual machine's interface to a Linux bridge, it is like plugging a cable into a physical switch.
 
 This is the bridge configuration (*1): 
 
-1. Interconnect the operating system of the hypervisor to the virtual switch. This is done
-automatically when you assign an IP address
-2. Enable VLAN recognition on your switch so that you have multiple layer two zones on the
-same switch
-3. Interconnect one of the physical interfaces with the switch to extend layer one connectivity
-beyond the hypervisor.
+1. Interconnect the hypervisor's OS: This connects the hypervisor's operating system to the virtual switch. This is done automatically when you assign an IP address to the bridge.
 
-After that, we need to install ProxMox, the VM is called : `hyp2201`. Choose the installation GUI. Be careful we need to choose 8GB disk !
+<img width="730" height="393" alt="image" src="https://github.com/user-attachments/assets/c4471b35-8419-4500-b789-94650c97a33a" />
 
-We need to setup three things : 
-1. hostname is : hypsGID01.lab.ephec-ti.be, `here : hyps2201.lab.ephec-ti.be`,
-2. ip Address is : 172.31.80.GID/24, `here : 172.31.80.22/24`,
-3. Gateway 172.31.80.254,
-4. DNS Server : 172.31.80.254
+
+2. Enable VLAN recognition: This allows the switch to support multiple layer two zones on the same switch by recognizing VLAN tags.
+
+3. Interconnect physical interfaces: This links one of the hypervisor's physical interfaces with the switch to extend layer one connectivity beyond the hypervisor.
+
+<img width="730" height="393" alt="image" src="https://github.com/user-attachments/assets/628d0954-284d-4044-b4b2-6629c8405d96" />
+
+
+When adding a network adapter to a VM, you can attach it to any bridge and add a VLAN tag if relevant.
+
+
+### Proxmox Hypervisor Installation (hyps2201)
+
+With the firewall ready, we return to the `https://hyp-01.lab.ephec-ti.be` interface to install our first Proxmox hypervisor, `hyps2201`.
+
+
+Installation Steps: 
+
+1. From the main Proxmox host GUI (hyp-01), we power on our virtual machine hyp2201
+
+<img width="905" height="465" alt="image" src="https://github.com/user-attachments/assets/18054065-792a-4576-a25e-f5b59c369ba3" />
+
+
+2. We open the console and select the GUI installation option.
+
+3. When prompted for the target disk, we select the 8GB disk.
+
+4. In the network configuration screen, we must select the correct management interface. We verify the MAC address in the Hardware tab of the VM to ensure we select the network device connected to the stuMgm bridge.
+
+5. We configure the management network using our Group ID (GID 22) as follows:
+
+* IP Address: `172.31.80.22/24`
+
+* Gateway: `172.31.80.254`
+
+* DNS Server: `172.31.80.254`
+
+* FQDN: `hyps2201.lab.ephec-ti.be`
 
 <img width="1135" height="714" alt="image" src="https://github.com/user-attachments/assets/f57c78aa-81c5-48ae-b8c9-183be8210784" />
 
-After the installation of Proxmox, we need to remotely connect to the jump machine.
+<img width="1920" height="568" alt="image" src="https://github.com/user-attachments/assets/6bc3cf90-a3d3-4818-b84f-3f5ae9703f1b" />
+
+
+Once the installation is complete and hyps2201 has rebooted, we can access its graphical user interface (GUI).
+
+1. From our jump server (stu22) , we open a web browser.
+
+2. We navigate to our hypervisor's management URL, using HTTPS and the default port 8006: https://172.31.80.22:8006
+
+3. We accept the browser's security warning (due to the self-signed SSL certificate).
+
 With a remote access, log in to the GUI Proxmox with address : `172.31.80.22:8006` (8006 is the default port of the proxmox GUI).
 
 ## Configuration : 

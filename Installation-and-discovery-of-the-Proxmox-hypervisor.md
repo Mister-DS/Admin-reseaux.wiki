@@ -1,32 +1,169 @@
-# This page has for goal to explain, how we install and discover Proxmox hypervisor
+# Proxmox Hypervisor Installation and Discovery Lab
 
-# Pfsense : 
+**Author** : Nathan Colson, Simon Dierickx and Arnaud Vandermeulen
 
-For the first, we need to go on the hypervisor and setup this : 
+**Date** : 22/10/2025
 
-1) We need to install 'Pfsense' 
-2) After the reboot, we need to : 
-- Assign the interface attached to stuWan -> Wan 
-- Assign the interface attached to stuMgm -> Lan
-- Assign the last interface -> OPT1
+This documentation guides you through the setup and configuration of a virtualized network environment using Proxmox VE, as part of the Network Administration lab course.
 
-(photo) 
+## Infrastructure Overview
 
-3) We need to assign the IP address to WAN interface and not enable DHCP : `here : 172.31.90.22 255.255.255.0`
+The diagram below illustrates the target network infrastructure you will build.
+<img width="719" height="527" alt="Capture d’écran du 2025-10-22 15-29-28" src="https://github.com/user-attachments/assets/c19d3adc-ffcf-4364-8e08-83608b1911bd" />
 
-(photo) 
+### Legend
 
-4) After, we need to give an ip address to LAN interface : `here : 172.31.80.22 255.255.255.0`
+- **Internet**: Represents the external public network.
 
-(photo)
+- **fwnu0001**: The primary edge firewall connecting the lab environment to the Internet.
 
-5) After that, we can have access to the GUI from the jump server, for that we need to install an application to have access to a remote pc like 'Remmina' on linux : 
+- **hyp-01**: The main physical host or cluster housing the student environments.
 
-(photo)
+- **fwns0501** : Your group's dedicated firewall/router (a pfSense VM) that segregates your subnets. The 05 corresponds to the demo group ID.
 
-After you are connected to Pfsense and you need to configure VLAN interface on our proxmox to reach internet : 
+- **jmps0001** : The jump server providing access to the management network.
 
-In the interface > Assignments > Vlans and create a VLAN with GID and that gives ==> 220 as VLAN tag 
+- **hyps0501** / **hyps0502** : Your two dedicated Proxmox hypervisors where you will deploy virtual machines.
+
+- **VM**: Virtual Machines running on your hypervisors.
+
+- **SAN** (Storage Icon) : Storage Area Network that will be interconnected with your hypervisors.
+
+### Network Zones
+
+- **stuWan**: The "WAN" network for your group's firewall, connecting fwns0501 to the edge firewall fwnu0001.
+
+- **stuMgm** : The Management subnet, used to access and manage your firewall (fwns0501) and your Proxmox hypervisors (hyps0501, hyps0502) via the jump server.
+
+- **stuVmNet**: The network dedicated to your Virtual Machines. It connects your firewall to the hypervisors, allowing VMs to communicate.
+
+- **sutMig**: A dedicated network for Migration traffic between your two hypervisors.
+
+- **stuSan** : The Storage network used to connect your hypervisors to the SAN.
+
+
+## Accessing the Lab Environment (Group 22)
+
+To begin, we must connect to the lab's jump server from an EPHEC machine. As we are Group 22, we use RDP (Remote Desktop Protocol) to connect to the address `193.190.65.82:33891`. We used Remmina on Linux for the connexion.
+
+Our username is stu22. The initial default password was Test1234! , which we changed immediately upon our first login as instructed.
+
+<img width="874" height="201" alt="image" src="https://github.com/user-attachments/assets/a16da4e8-c662-4fa2-ac41-839ee7276875" />
+
+
+We can access the Proxmox host GUI by opening a web browser on our own pc and navigating to `https://hyp-01.lab.ephec-ti.be`. We log in with our same jump server credentials (stu22 and our new, updated password).
+
+<img width="1920" height="646" alt="image" src="https://github.com/user-attachments/assets/e2755201-6caa-4d2e-9f9b-981866049530" />
+
+
+## pfSense Firewall (fwns2201) Installation : 
+
+### Initial Setup and WAN Configuration
+
+Inside the `https://hyp-01.lab.ephec-ti.be` Proxmox interface, we locate our group's virtual machine, _fwns2201_ (as we are Group 22), and power it on.
+
+1. Identify WAN Interface: We navigate to the Hardware tab of the fwns2201 VM to identify the MAC address of the network device attached to the stuWan bridge.
+
+- net0 (stuWan) MAC Address: `BC:24:11:61:56:4F`.
+
+<img width="1920" height="375" alt="image" src="https://github.com/user-attachments/assets/f12e5d13-2512-4c0a-b179-6cdb8fcfd757" />
+
+2. Start Installation: We switch to the Console tab to begin the pfSense installation.
+
+3. Configure WAN: When prompted by the installer, we select the interface matching our stuWan MAC address as the WAN interface. We configure it with the following static IP settings:
+
+* IP Address: 172.31.90.22/24
+
+* Default Gateway: 172.31.90.254
+
+* DNS Server: 172.31.90.254
+
+### Interface Assignment and IP Configuration
+
+After the installation, the `fwns2201` VM reboots and presents the pfSense command-line (CLI) configurator.
+
+1. **Interface Assignment**
+
+We are first prompted to assign the network interfaces. We match them based on the MAC addresses we previously noted from the Proxmox hardware tab.
+
+* **WAN**: We assign the interface connected to stuWan (e.g., vtnet0).
+
+* **LAN**: We assign the interface connected to stuMgm (e.g., vtnet1).
+
+* **OPT1**: We assign the remaining interface connected to stuVmNet (e.g., vtnet2).
+
+2. IP Address Configuration : From the main CLI menu, we select option 2 ("Set interface(s) IP address") to configure our interfaces.
+
+**WAN (Interface 1):**
+
+* Configure IPv4 address via DHCP?: `n`
+
+* New WAN IPv4 address: `172.31.90.22/24`
+
+* Upstream gateway address: `172.31.90.254`.
+
+* Configure IPv6 address via DHCP6?: `n`.
+
+* Enable the DHCP server on WAN?: `n`.
+
+* Revert to HTTP as the webConfigurator protocol?: `n`.
+
+
+**LAN (Interface 2):**
+
+* Configure IPv4 address LAN interface via DHCP?: `n`.
+
+* New LAN IPv4 address: `172.31.80.222/24`
+
+* Upstream gateway address: Press <ENTER> for none.
+
+* Configure IPv6 address LAN interface via DHCP6?: `n`.
+
+* Enable the DHCP server on LAN?: `n`.
+
+* Revert to HTTP as the webConfigurator protocol?: `n`.
+
+**Warning ⚠️ As per the instructions, we must not enable the DHCP server on any interface during this setup.**
+
+### Initial Login
+
+From our jump server (stu22), we can now access the pfSense webConfigurator
+
+1. We open a web browser and navigate to the IP address we configured for the LAN interface: `http://172.31.80.222`
+2. We log in using the default credentials: 
+
+* Username: `admin`
+* Password: `pfsense`
+
+As per security best practices, we changed this default password immediately upon our first login.
+
+<img width="1086" height="655" alt="Capture d’écran du 2025-10-22 16-17-52" src="https://github.com/user-attachments/assets/20be4cab-f7c3-458a-914a-21127f7dedbe" />
+
+
+To align with the infrastructure diagram and avoid confusion, we rename the interfaces in the GUI. The interface labeled LAN is used for management, while OPT1 will handle traffic for our virtual machines.
+
+We navigate to **Interfaces > Assignments** and change the names:
+
+* Rename LAN -> MGM
+
+* Rename OPT1 -> VMNet
+
+
+## PFSENSE Configuration
+
+We will now configure a VLAN interface on pfSense. This will create a new, tagged network segment for our virtual machines, allowing them to communicate through the firewall and reach the internet.
+ 
+1. In the pfSense GUI, we navigate to Interfaces > Assignments > VLANs. 
+
+2. We click Add to create a new VLAN with the following settings:
+
+Parent Interface: `VMNet`.
+
+VLAN Tag: `220`
+
+Description: We add a description, such as `VM_Network`.
+
+3. We Save the new VLAN configuration.
 
 <img width="1670" height="376" alt="image" src="https://github.com/user-attachments/assets/6586c81f-8d80-4b9f-8ac5-c6129c2dd7c8" />
 

@@ -312,50 +312,103 @@ After logging into the hyps2201 GUI, we perform the initial setup for networking
 
 3. We configure the bridge as follows:
 
-Name: vmnets
+* Name: vmnets
+
+* IP/CIDR: Left blank (no IP address).
+
+* Bridge ports: We add the interface connected to the stuVmNet network : `ens19`
+
+* VLAN aware: We check this box to enable VLAN recognition.
 
 
 <img width="790" height="466" alt="image" src="https://github.com/user-attachments/assets/d3e09a92-ed13-4257-9776-eda08c629119" />
 
-- Not give IP address
-- Enable Vlan on it
-- Link it with the phusical interface 
 
-### !! Don't forget to apply the changes !!
+We click Create and then Apply Configuration to make the changes active.
 
 
-After, go to the Disk tab > ZFS and create a ZFS volume is RAID 1 with 2 available disks.
+**Storage Configuration (ZFS)**
+
+We configure the two 16G disks into a single, resilient storage pool using ZFS.
+
+1. We select the hypervisor and go to the Disks > ZFS tab.
+
+2. We click Create: ZFS.
+
+3. We configure the ZFS pool:
+
+* Name: `ZFS`
+
+* RAID Level: Mirror (RAID 1)
+
+* Disks: We select the two available 16G disks (/dev/vdb and /dev/vdc).
+
+<img width="761" height="434" alt="image" src="https://github.com/user-attachments/assets/35cff15e-fecd-479f-a111-55b9cf1d3e57" />
+
+4. We click Create to set up the mirrored volume.
 
 <img width="821" height="532" alt="image" src="https://github.com/user-attachments/assets/6f12e30c-6cf7-4283-9ca4-d359203dde75" />
 
-We need to download a linux image and install on our VM. For that, select local storage under our hypervisor and go to iso images : 
+Finally, we download the Debian 13 "netinstall" image, which is recommended due to its small size.
+
+1. We select the local storage (or our newly created ZFS storage) for our node
+
+2. We go to the ISO Images panel.
 
 <img width="1558" height="286" alt="image" src="https://github.com/user-attachments/assets/01ca5cce-6f47-46c5-84cd-1d3994e16b5b" />
 
+3. We click Download from URL and paste the following link: 
+`https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.1.0-amd64-netinst.iso` 
+
 <img width="821" height="532" alt="image" src="https://github.com/user-attachments/assets/2c75987a-c859-4c1a-9a1a-da093e90129b" />
 
-This Operation is to create a virtual machine on Proxmox.
+4. We wait for the download to complete.
 
-## Validation : 
+This Operation is to create a virtual machine on Proxmox. Then our hyps2201 hypervisor is now ready for virtual machine deployment.
 
-We need to check our Vlan configuration, for that, go to proxmox GUI and create a vlan network interface. 
-1. Give it a name like `vmnets.220`, and if the name is correctly entering, the vm set automatically the correct parent interface and the vlan tag 
-2. Give an IP like 10.GID.0.253/24, `here : 10.22.0.253/24`
+### VLAN Configuration Validation : 
+
+To confirm that our VLAN is correctly configured and that our hyps2201 hypervisor can communicate with our fwns2201 firewall over the tagged network, we will perform a quick validation.
+
+1. From our hyps2201 Proxmox GUI, we select the hypervisor and go to the Network tab.
+ 
+2. We click Create > Linux VLAN to add a new VLAN interface.
+
+3. We configure the interface with the following settings:
+
+* Name: `vmnets.220`
+
+* IPv4/CIDR: `10.22.0.253/24`
 
 <img width="901" height="456" alt="image" src="https://github.com/user-attachments/assets/c843041b-b848-4f86-9d4a-58306295d33d" />
 
-Now, if it's correct, you can ping `10.22.0.254` : 
+4. We click Create, and then Apply Configuration to activate the new interface.
+
+5. Finally, we open the Shell for our hyps2201 node.
+
+6. We test connectivity by pinging our pfSense firewall's **OPT2** interface IP address `10.22.0.254`
+
+`root@hyps2201:~# ping 10.22.0.254`
 
 <img width="701" height="287" alt="image" src="https://github.com/user-attachments/assets/29efa5fb-e790-42e7-bcc0-a7bd4f606646" />
 
-##  Virtual Machine : 
+A successful ping confirms that our VLAN configuration is working correctly.
 
-Now we need to create a VM, we use the default parameter except for : 
-- OS : put our ISO image
-- Disk : set size to 8Go and choose VirtIO Bloc
-- Network : disable the firewall and add same vlan tag 
+###  Virtual Machine Deployment (Debian) : 
+
+We are now ready to deploy our first virtual machine (VM) on the hyps2201 hypervisor.
+
+1. In the Proxmox GUI, we click Create VM. We accept the default parameters for most settings, with the following exceptions:
+
+* OS: We select the Debian netinstall ISO we downloaded earlier (debian-13.1.0-amd64-netinst.iso)
+
+* Disks: We set the Bus/Device to **VirtIO** Bloc and the Size to **8 GiB**.
+
+* Network: We set the VLAN Tag to `220` (to match the VLAN configured on our pfSense firewall) and uncheck the Firewall option
 
 <img width="765" height="583" alt="image" src="https://github.com/user-attachments/assets/ea0446e4-0581-4731-8a2b-e35f1ff569e0" />
+
+After the VM is created, we power it on and proceed with a standard Debian installation
 
 <img width="765" height="583" alt="image" src="https://github.com/user-attachments/assets/3d537605-ede0-4aa0-bf88-dd9dc27d34d3" />
 
@@ -363,7 +416,7 @@ And now we can install and use our VM :
 
 <img width="1871" height="938" alt="image" src="https://github.com/user-attachments/assets/22e3da66-5fd7-45f6-8eeb-b04603167c9c" />
 
-
+Once installed, the VM should automatically get an IP address from our pfSense DHCP server (in the 10.22.0.0/24 range) and have full access to the internet.
 
 
 Sources : 

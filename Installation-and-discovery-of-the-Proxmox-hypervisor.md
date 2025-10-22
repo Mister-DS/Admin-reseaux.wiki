@@ -287,19 +287,33 @@ Installation Steps:
 <img width="1920" height="568" alt="image" src="https://github.com/user-attachments/assets/6bc3cf90-a3d3-4818-b84f-3f5ae9703f1b" />
 
 
-Once the installation is complete and hyps2201 has rebooted, we can access its graphical user interface (GUI).
+Once the installation is complete and **hyps2201** has rebooted, we can access its graphical user interface (GUI).
 
-1. From our jump server (stu22) , we open a web browser.
+1. From our jump server (**stu22**) , we open a web browser.
 
-2. We navigate to our hypervisor's management URL, using HTTPS and the default port 8006: https://172.31.80.22:8006
+2. We navigate to our hypervisor's management URL, using HTTPS and the default port 8006: `https://172.31.80.22:8006`
 
 3. We accept the browser's security warning (due to the self-signed SSL certificate).
 
-With a remote access, log in to the GUI Proxmox with address : `172.31.80.22:8006` (8006 is the default port of the proxmox GUI).
+4. We log in using the `root` user and the **password** we set during the Proxmox installation.
 
-## Configuration : 
+<img width="914" height="364" alt="image" src="https://github.com/user-attachments/assets/0f4a82b1-2644-429f-9975-0821d49cf3dc" />
 
-We select our hypervisor, and we go on Network tab to create a Linux Bridge also called : _vmnets_
+
+### Proxmox Hypervisor Configuration (hyps2201) : 
+
+After logging into the hyps2201 GUI, we perform the initial setup for networking and storage.
+
+**Network Configuration (Linux Bridge)**
+
+1. We create a new Linux Bridge to handle all our VM traffic.
+
+2. We click Create > Linux Bridge.
+
+3. We configure the bridge as follows:
+
+Name: vmnets
+
 
 <img width="790" height="466" alt="image" src="https://github.com/user-attachments/assets/d3e09a92-ed13-4257-9776-eda08c629119" />
 

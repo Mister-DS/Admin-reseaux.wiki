@@ -115,7 +115,7 @@ First, we need to identify which physical interface on our Proxmox VMs correspon
 
 2. For both `hyps2201` and `hyps2202`, we go to the Hardware tab to find the `MAC` address for each network device and see which stuXXX bridge it's connected to.
 
-3. We then log into the Shell of hyps2201 and hyps2202 and use ip a to match those MAC addresses to their Linux names (e.g., ens18, ens19, etc.).
+3. We then log into the Shell of hyps2201 and hyps2202 and use `ip a` to match those MAC addresses to their Linux names (e.g., ens18, ens19, etc.).
 
 <img width="844" height="546" alt="image" src="https://github.com/user-attachments/assets/530c378d-d3ec-4440-882a-4c030a65fe52" />
 

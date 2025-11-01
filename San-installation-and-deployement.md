@@ -116,12 +116,51 @@ First, we need to identify which physical interface on our Proxmox VMs correspon
 
 From our jump server, we log into the GUIs of our two Proxmox nodes (`https://172.31.80.22:8006` and `https://172.31.80.122:8006`). We then create three new Linux bridges on each node.
 
-On `hyps2201` (Node 1) :
+#### **On `hyps2201` (Node 1) :**
 
 1. Bridge san:
 
-Name: san
+* **Name**: `san`
 
-IPv4/CIDR: 10.250.0.22/24
+* IPv4/CIDR: `10.250.0.22/24`
 
-Bridge ports: ens21 (our interface linked to stuSan)
+* Bridge ports: `ens21` (our interface linked to stuSan)
+
+* MTU: `9000`
+
+2. Bridge migration:
+
+* **Name**: `mig`
+
+* **IPv4/CIDR**: `10.250.1.22/24`
+
+* **Bridge ports**: `ens20` (our interface linked to stuMig)
+
+3. Bridge vmnets:
+
+* **Name**: `vmnets`
+
+* **IPv4/CIDR**: (Leave blank)
+
+* **Bridge ports**: `ens19` (our interface linked to stuVmNet)
+
+* **VLAN aware**: CHECKED
+
+<img width="1733" height="799" alt="image" src="https://github.com/user-attachments/assets/31a27d20-629c-4460-9b5f-40ca5fb4fa9f" />
+
+
+#### **On `hyps2202` (Node 2)**
+
+1. Bridge san:
+
+* **Name**: `san`
+
+* **IPv4/CIDR**: `10.250.0.122/24` (IP is 10.250.0.1GID)
+
+* **Bridge ports**: `ens21` (our interface linked to stuSan)
+
+* **MTU**: `9000`
+
+2. Bridge migration:
+
+Name: mig

@@ -69,7 +69,7 @@ Our components are all individual VMs running on `hyp-05`:
 
 We begin by installing our second hypervisor, `hyps2202`.
 
-1. The installation process is identical to the one for hyps2201 as detailed in our [Installation and discovery of the Proxmox hypervisor](https://github.com/Mister-DS/Admin-reseaux/wiki/Installation-and-discovery-of-the-Proxmox-hypervisor) documentation.
+1. The installation process is identical to the one for hyps2201 as detailed in our [Lab 1: Installation and discovery of the Proxmox hypervisor](https://github.com/Mister-DS/Admin-reseaux/wiki/Lab-1:-Installation-and-discovery-of-the-Proxmox-hypervisor) documentation.
 
 2. Network Configuration: The only difference is the unique IP address. We add 100 to the last octet of the first node's IP .
 

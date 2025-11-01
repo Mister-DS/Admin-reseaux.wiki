@@ -1,4 +1,4 @@
-# Lab 2: Proxmox Clustering and SAN
+# Proxmox Clustering and SAN
 
 **Author** : Nathan Colson, Simon Dierickx and Arnaud Vandermeulen
 

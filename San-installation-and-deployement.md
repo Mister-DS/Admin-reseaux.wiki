@@ -42,4 +42,57 @@ Proxmox offers several technologies to manage the storage space provided by disk
 
 * **LVM (Logical Volume Manager)**: A standard Linux tool that provides a flexible way to manage partitions (logical volumes). It is known for being lighter and simpler than ZFS but offers fewer advanced features (it natively supports snapshots but not built-in RAID or compression).
 
+## Prerequisites
+
+Before building the cluster, we must prepare our environment by adding a second hypervisor and a second test VM. We also need to update our Proxmox repositories.
+
+### Architectural Overview
+
+It is important to clarify our lab's topology. Our entire environment runs on the school's parent hypervisor, `hyp-05`.
+
+Our components are all individual VMs running on `hyp-05`:
+
+* **fwns2201**: Our pfSense firewall VM.
+
+* **hyps2201**: Our first Proxmox hypervisor (Node 1).
+
+* **hyps2202**: Our second Proxmox hypervisor (Node 2).
+
+### 1. Second Proxmox Hypervisor (hyps2202)
+
+We begin by installing our second hypervisor, `hyps2202`.
+
+1. The installation process is identical to the one for hyps2201 as detailed in our [Installation and discovery of the Proxmox hypervisor](https://github.com/Mister-DS/Admin-reseaux/wiki/Installation-and-discovery-of-the-Proxmox-hypervisor) documentation.
+
+2. Network Configuration: The only difference is the unique IP address. We add 100 to the last octet of the first node's IP .
+
+* **hyps2201** (Node 1) IP: `172.31.80.22/24`
+
+* **hyps2202** (Node 2) IP: `172.31.80.122/24`
+
+* **Gateway & DNS**: `172.31.80.254` (unchanged)
+
+* **FQDN**: `hyps2202.lab.ephec-ti.be`
+
+<img width="1733" height="799" alt="image" src="https://github.com/user-attachments/assets/8521e15e-eba2-4d4d-bff6-d19633c0a465" />
+
+
+### 2. Second Virtual Machine
+
+To validate cluster migration later, we need a second VM .
+
+1. We log into our first hypervisor, hyps2201, and create a new Debian VM.
+
+2. The creation process is identical to the one detailed in our [Installation and discovery of the Proxmox hypervisor](https://github.com/Mister-DS/Admin-reseaux/wiki/Installation-and-discovery-of-the-Proxmox-hypervisor).
+
+<img width="1733" height="799" alt="image" src="https://github.com/user-attachments/assets/17e1db91-c890-4d91-9a29-d34d45a84dc4" />
+
+
+3. We complete the Debian installation. This VM will get an IP from our pfSense DHCP server.
+
+### 3. Proxmox Repositories
+
+By default, Proxmox uses paid enterprise repositories. To receive security updates without a subscription, we must switch to the "no-subscription" repositories .
+
+We perform this change on both hyps2201 and hyps2202 by following the [official Proxmox documentation](https://pve.proxmox.com/wiki/Package_Repositories).
 

@@ -96,3 +96,32 @@ By default, Proxmox uses paid enterprise repositories. To receive security updat
 
 We perform this change on both hyps2201 and hyps2202 by following the [official Proxmox documentation](https://pve.proxmox.com/wiki/Package_Repositories).
 
+## Network Preparation
+
+Before we can create the cluster, we must configure the networks on both hypervisors (`hyps2201` and `hyps2202`) to handle dedicated traffic for storage (SAN) and migration.
+
+### 1. Interface Mapping
+
+First, we need to identify which physical interface on our Proxmox VMs corresponds to which network.
+
+1. We log into our new parent hypervisor, `hyp-05`, using our credentials.
+
+2. For both `hyps2201` and `hyps2202`, we go to the Hardware tab to find the `MAC` address for each network device and see which stuXXX bridge it's connected to.
+
+3. We then log into the Shell of hyps2201 and hyps2202 and use ip a to match those MAC addresses to their Linux names (e.g., ens18, ens19, etc.).
+
+### `**ICI METTRE LE EXCEL DE SIMON**`
+
+### 2. Bridge Configuration
+
+From our jump server, we log into the GUIs of our two Proxmox nodes (`https://172.31.80.22:8006` and `https://172.31.80.122:8006`). We then create three new Linux bridges on each node.
+
+On `hyps2201` (Node 1) :
+
+1. Bridge san:
+
+Name: san
+
+IPv4/CIDR: 10.250.0.22/24
+
+Bridge ports: ens21 (our interface linked to stuSan)

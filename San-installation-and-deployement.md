@@ -191,8 +191,98 @@ With the networks prepared on both nodes, we can now formally create the cluster
 
 We log into our first hypervisor, `hyps2201`, which already contains our test VMs.
 
-Navigate to Datacenter > Cluster.
+1. Navigate to **Datacenter** > **Cluster**.
 
-Click Create Cluster
+2. Click **Create Cluster**
 
-Name: cluster-22 (using our GID of 22).
+3. **Name**: `cluster-22` (using our GID of 22).
+
+4. **Cluster Network**: We select the **migration** bridge.
+
+<img width="1646" height="341" alt="image" src="https://github.com/user-attachments/assets/8fb447c4-1da8-411a-a38d-a838904d29c0" />
+
+**Warning ⚠️ The lab instructions state that a Proxmox cluster cannot be easily modified or deleted once created. An error in this step would require a complete re-installation of both hypervisors. We must double-check our settings before proceeding.**
+
+### 2. Join Cluster from `hyps2202` (Node 2)
+
+After creating the cluster, we must add our second node to it.
+
+1. On hyps2201, navigate to **Datacenter > Cluster > Join Information**. This displays the connection details needed for the second node.
+
+2. Log into our second hypervisor, `hyps2202`
+
+3. Navigate to **Datacenter > Cluster > Join Cluster**.
+
+4. We paste the **Join Information** from `hyps2201` into the form and enter the root password for `hyps2201` to authorize the join.
+
+<img width="1714" height="734" alt="image" src="https://github.com/user-attachments/assets/7fd7f1e9-a781-4995-94a3-af6a565e459b" />
+
+After a few moments, the `hyps2202` node will appear in the GUI of `hyps2201` (and vice-versa), and both nodes will be managed under the "Datacenter" tree.
+
+<img width="1714" height="734" alt="image" src="https://github.com/user-attachments/assets/d83868d1-a749-4e37-908b-9315195a9e1d" />
+
+### 3. Configure Cluster Migration Network
+
+As a final step, we configure the cluster to use our dedicated `migration` network for migrating VMs.
+
+1. From either node, select **Datacenter** at the top of the resource tree.
+
+2. Go to the **Options panel**.
+
+3. Find and edit the **Migration Settings**.
+
+4. Set the Network to our **migration bridge** IP range: `10.250.1.0/24`.
+
+<img width="1714" height="734" alt="image" src="https://github.com/user-attachments/assets/9078210c-44fb-4ab7-b537-d6f1861dee19" />
+
+## SAN Configuration (Shared Storage)
+
+With the cluster formed, we now connect it to the shared storage (SAN). This will allow both nodes to access the same VM disks, enabling live migration.
+
+This is a two-step process: first, we connect to the raw storage (the iSCSI target), and second, we create a usable LVM storage layer on top of it.
+
+### 1. Connect to iSCSI Target
+
+From the **Datacenter** level, we add the iSCSI storage provided by the lab environment.
+
+1. Navigate to **Datacenter > Storage > Add > iSCSI**.
+
+2. We fill in the details in the dialog:
+
+* **ID**: We give it a logical name, such as `san-iSCSI`.
+
+* **Portal**: `10.250.0.205` (This is based on the instruction 10.250.0.2HYPID and the fact that our parent hypervisor is hyp-05 ).
+
+* **Nodes**: Ensure this is set to All (No restrictions).
+
+3. After entering the Portal IP, Proxmox scans for available LUNs (Logical Unit Numbers).
+
+4. In the Target dropdown menu, we must select the LUN that corresponds to our group, Group 22.
+
+5. Click Add.
+
+<img width="1714" height="734" alt="image" src="https://github.com/user-attachments/assets/4f650f52-4cfc-48a3-a106-7f1f257f28bb" />
+
+### 2. Create LVM Storage
+
+The iSCSI target is now visible to the cluster as a block device, but it is not yet a Proxmox storage location. We must create an LVM storage entry to make it usable for VMs.
+
+1. Navigate to **Datacenter > Storage > Add > LVM**.
+
+2. We configure the **LVM storage**:
+
+* **ID**: We give it a name, such as `LVM`.
+
+* **Base storage**: We select the iSCSI storage ID we just created (`iSCSI-Storage`).
+
+* **Volume Group**: We select the available volume that corresponds to our group number (e.g., group-22).
+
+* **Shared**: We check this box. This is critical for enabling migration between cluster nodes.
+
+* **Nodes**: Ensure this is set to `All (No restrictions)`
+
+<img width="864" height="473" alt="image" src="https://github.com/user-attachments/assets/7cee0c2c-4762-4d98-b410-448d0f164431" />
+
+
+3. Click Add.
+

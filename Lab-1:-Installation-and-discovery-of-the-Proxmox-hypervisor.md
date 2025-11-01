@@ -15,6 +15,8 @@ This documentation guides you through the setup and configuration of a virtualiz
 The diagram below illustrates the target network infrastructure you will build.
 <img width="719" height="527" alt="Capture d’écran du 2025-10-22 15-29-28" src="https://github.com/user-attachments/assets/c19d3adc-ffcf-4364-8e08-83608b1911bd" />
 
+Here the diagram show
+
 ### Legend
 
 - **Internet**: Represents the external public network.
@@ -44,6 +46,16 @@ The diagram below illustrates the target network infrastructure you will build.
 - **sutMig**: A dedicated network for Migration traffic between your two hypervisors.
 
 - **stuSan** : The Storage network used to connect your hypervisors to the SAN.
+
+### The following diagrams illustrate the network architecture before and after the configuration of in Lab 1.
+
+**Before :** 
+
+<img width="1025" height="682" alt="image" src="https://github.com/user-attachments/assets/c7b85308-c395-4204-8f9f-a56a99ecf566" />
+
+**After :**
+
+<img width="1023" height="662" alt="image" src="https://github.com/user-attachments/assets/2cd94304-e30c-4bf0-a8ac-af2107ee4ff5" />
 
 
 ## Accessing the Lab Environment (Group 22)

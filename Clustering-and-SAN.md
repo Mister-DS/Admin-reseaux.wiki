@@ -1,4 +1,11 @@
-# Installation of a san connected to our 2 hypervisor, working with ISCI
+# Lab 2: Proxmox Clustering and SAN
+
+**Author** : Nathan Colson, Simon Dierickx and Arnaud Vandermeulen
+
+**Date** : 01/11/2025
+
+
+***
 
 ## Introduction
 
@@ -283,6 +290,31 @@ The iSCSI target is now visible to the cluster as a block device, but it is not 
 
 <img width="864" height="473" alt="image" src="https://github.com/user-attachments/assets/7cee0c2c-4762-4d98-b410-448d0f164431" />
 
-
 3. Click Add.
 
+## Validation: Live Migration
+
+We now have a fully functional Proxmox cluster with shared storage. The final step is to validate its primary feature: live migration.
+
+1. Pre-migration Check: We confirmed that our two Debian VMs (both on hyps2201) could ping each other.
+
+2. Live Migration:
+
+* We right-clicked on one of the two VMs and selected Migrate (here 101).
+
+* In the migration dialog, we selected our second node, `hyps2202`, as the target.
+
+* Critically, we chose our `LVM` as the destination storage space, ensuring the disk itself would not be moved (as it's already on shared storage).
+
+* While the live migration was in progress, we ran a continuous ping (ping -t) from the first VM to the VM being migrated. We observed minimal **packet loss** (only one or two dropped pings) during the entire process.
+
+<img width="622" height="818" alt="image" src="https://github.com/user-attachments/assets/d2020879-7a67-4a7a-be23-010496a65ec3" />
+
+3. Post-migration Check: After the migration completed, the VM was successfully running on `hyps2202`. We verified that both machines could still **ping** each other without any issues.
+
+
+***
+
+Sources :  File [Labo2-clustering.pdf](https://moodle.ephec.be/pluginfile.php/955840/mod_resource/content/0/Labo2-clustering.pdf)
+
+_Note: Gemini was used to assist with spelling and syntax review for this documentation._

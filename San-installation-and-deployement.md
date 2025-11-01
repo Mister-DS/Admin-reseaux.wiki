@@ -182,3 +182,17 @@ From our jump server, we log into the GUIs of our two Proxmox nodes (`https://17
 Finally, we click Apply Configuration on both machines to activate the new network settings.
 
 <img width="1733" height="799" alt="image" src="https://github.com/user-attachments/assets/f74907f4-aa96-403a-9b6e-cd1cc50f0e28" />
+
+## Cluster Creation
+
+With the networks prepared on both nodes, we can now formally create the cluster. This process involves initializing the cluster on the first node and then joining that cluster from the second node.
+
+### 1. Initialize Cluster on hyps2201 (Node 1)
+
+We log into our first hypervisor, `hyps2201`, which already contains our test VMs.
+
+Navigate to Datacenter > Cluster.
+
+Click Create Cluster
+
+Name: cluster-22 (using our GID of 22).

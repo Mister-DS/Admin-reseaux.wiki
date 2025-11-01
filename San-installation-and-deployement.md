@@ -155,7 +155,7 @@ From our jump server, we log into the GUIs of our two Proxmox nodes (`https://17
 
 * **Name**: `san`
 
-* **IPv4/CIDR**: `10.250.0.122/24` (IP is 10.250.0.1GID)
+* **IPv4/CIDR**: `10.250.0.122/24`
 
 * **Bridge ports**: `ens21` (our interface linked to stuSan)
 
@@ -163,4 +163,22 @@ From our jump server, we log into the GUIs of our two Proxmox nodes (`https://17
 
 2. Bridge migration:
 
-Name: mig
+* **Name**: `mig`
+
+* **IPv4/CIDR**: `10.250.1.122/24` 
+
+* **Bridge ports**: `ens20` (our interface linked to stuMig)
+
+3. Bridge vmNet:
+
+* **Name**: `vmnets`
+
+* **IPv4/CIDR**: (Leave blank)
+
+* **Bridge ports**: `ens19` (our interface linked to stuVmNet)
+
+* **VLAN aware**: CHECKED
+
+Finally, we click Apply Configuration on both machines to activate the new network settings.
+
+<img width="1733" height="799" alt="image" src="https://github.com/user-attachments/assets/f74907f4-aa96-403a-9b6e-cd1cc50f0e28" />

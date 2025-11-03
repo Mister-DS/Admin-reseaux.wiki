@@ -11,6 +11,43 @@
 
 In this lab, we will continue from our initial setup to build a high-availability Proxmox cluster. This involves connecting our two Proxmox servers so they function as a single entity and configuring shared storage to allow for advanced features like live migration.
 
+
+## Infrastructure Overview
+
+The diagram below illustrates the target network infrastructure you will build. 
+<img width="990" height="692" alt="image" src="https://github.com/user-attachments/assets/4b92eb61-6a8d-4d07-bc5b-250998e128e8" />
+
+### Legend
+
+- **Internet**: Represents the external public network.
+- **fwnu0001**: The primary edge firewall connecting the lab environment to the Internet.
+- **Hyps-05**: The label for the overall physical host or cluster environment containing the hypervisors.
+- **fwns2201**: The group's dedicated firewall/router. It manages routing between subnets and provides DHCP services.
+- **stuMGM**: The management server, providing access to the hypervisors. It has a public-facing IP (`193.190.56.82:33891`) and an internal IP on the `172.31.80.0/24` network.
+- **hyps2201** / **hyps2202**: The two dedicated hypervisors (hosts) where the virtual machines are deployed.
+- **VM 1** / **VM 2**: Virtual Machines running on the `hyps2201` hypervisor.
+- **ens19, ens20, ens21**: Physical network interfaces (NICs) on the hypervisors `hyps2201` and `hyps2202`.
+
+### Network Zones
+
+- **stuWan**: (Grey line) The "WAN" network (`172.31.90.0/24`) connecting the group firewall `fwns2201` (at interface `.11`) to the edge firewall `fwnu0001`.
+- **Management Network**: (Black lines) Connects `stuMGM` (at `.22`) and `fwns2201` (at `.222` & `.122`) to the management interfaces of the hypervisors.
+- **stuVmNet**: (Red & Blue lines) The network for Virtual Machines, identified by **VLAN 220** (`10.20.0.0/24`). It connects to the `ens19` interface on each hypervisor.
+- **DHCP**: (Red lines) The `fwns2201` firewall (using its `.254` interface) acts as a DHCP server for the `stuVmNet`, providing IPs from the pool **.50 to .100** to the VMs.
+- **stuMig**: (Green line) The dedicated Migration network (`10.250.1.0/24`). It connects the `ens20` interfaces of the hypervisors (IPs `.22` and `.122`) to handle VM migration traffic.
+- **stuSAN**: (Purple line) The dedicated Storage Area Network (`10.250.0.0/24`). It connects the `ens21` interfaces of the hypervisors (IPs `.22` and `.122`) for shared storage access.
+
+### The following diagrams illustrate the network architecture before and after the configuration of in Lab 2.
+
+**Before :**
+
+<img width="1001" height="702" alt="image" src="https://github.com/user-attachments/assets/6a1bc409-241f-433f-ba5e-11a80612e3c3" />
+
+**After :** 
+
+<img width="1001" height="702" alt="image" src="https://github.com/user-attachments/assets/a511813d-70ea-4287-b91c-5a00c0eb4336" />
+
+
 ## Core Concepts
 
 ### What is a Proxmox Cluster?
@@ -193,6 +230,10 @@ From our jump server, we log into the GUIs of our two Proxmox nodes (`https://17
 Finally, we click Apply Configuration on both machines to activate the new network settings.
 
 <img width="1733" height="799" alt="image" src="https://github.com/user-attachments/assets/f74907f4-aa96-403a-9b6e-cd1cc50f0e28" />
+
+And you have this infrastructure : 
+<img width="990" height="692" alt="image" src="https://github.com/user-attachments/assets/6a413a4c-2819-4554-9eeb-9af552aaa0ac" />
+
 
 ## Cluster Creation
 

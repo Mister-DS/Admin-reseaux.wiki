@@ -49,7 +49,7 @@ The diagram below illustrates the target network infrastructure you will build.
 
 **After :** 
 
-<img width="1001" height="702" alt="image" src="https://github.com/user-attachments/assets/a511813d-70ea-4287-b91c-5a00c0eb4336" />
+<img width="990" height="692" alt="image" src="https://github.com/user-attachments/assets/5ddb2f14-98cd-4d55-b9bf-9d5bf2b1fbde" />
 
 
 ## Core Concepts

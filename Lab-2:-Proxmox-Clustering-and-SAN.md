@@ -39,9 +39,13 @@ The diagram below illustrates the target network infrastructure you will build.
 
 ### The following diagrams illustrate the network architecture before and after the configuration of in Lab 2.
 
+**Before (lab 1) :**
+
+<img width="821" height="699" alt="image" src="https://github.com/user-attachments/assets/851ef086-3712-442a-b8d7-fa2e5e5881c4" />
+
 **Before :**
 
-<img width="1001" height="702" alt="image" src="https://github.com/user-attachments/assets/6a1bc409-241f-433f-ba5e-11a80612e3c3" />
+<img width="1001" height="702" alt="image" src="https://github.com/user-attachments/assets/b4c9d0e2-55f1-470d-a341-5faa45cc3f40" />
 
 **After :** 
 

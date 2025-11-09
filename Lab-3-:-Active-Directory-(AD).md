@@ -114,10 +114,13 @@ The role is installed but not activated :
 
 <img width="1096" height="620" alt="image" src="https://github.com/user-attachments/assets/9ee3189f-4f1d-43dd-a963-099deeddb4e3" />
 
-### Managing AD with the ADUC Console : 
+### 3. Managing AD with the ADUC Console : 
 
-1. In the server Manager of your Windows server, frome the `Tools` menu, open the `Active Directory Users and Computers` console. 
+1. In the server Manager of your Windows server, frome the `Tools` menu, open the `Active Directory Users and Computers` console. This console, is used to manage objects, users and computers. 
 <img width="643" height="445" alt="image" src="https://github.com/user-attachments/assets/a73bb69e-153e-4f99-95ec-f2e64b6da4b1" />
+
+2. We need to create a new user, and add his name : 
+<img width="391" height="355" alt="image" src="https://github.com/user-attachments/assets/b57b42c5-7c4f-433a-8a6c-945a36297df5" />
 
 
 

@@ -15,7 +15,7 @@ In this lab, we will continue from our initial setup to build a high-availabilit
 ## Infrastructure Overview
 
 The diagram below illustrates the target network infrastructure you will build. 
-<img width="990" height="692" alt="image" src="https://github.com/user-attachments/assets/4b92eb61-6a8d-4d07-bc5b-250998e128e8" />
+<img width="1056" height="735" alt="image" src="https://github.com/user-attachments/assets/bc83fcdf-c195-4992-ae86-d91a1a8556b2" />
 
 ### Legend
 
@@ -45,11 +45,11 @@ The diagram below illustrates the target network infrastructure you will build.
 
 **Before :**
 
-<img width="1001" height="702" alt="image" src="https://github.com/user-attachments/assets/b4c9d0e2-55f1-470d-a341-5faa45cc3f40" />
+<img width="1240" height="754" alt="image" src="https://github.com/user-attachments/assets/1bd28d6b-25ce-41ad-9487-5c31344bd903" />
 
 **After :** 
 
-<img width="990" height="692" alt="image" src="https://github.com/user-attachments/assets/5ddb2f14-98cd-4d55-b9bf-9d5bf2b1fbde" />
+<img width="1056" height="735" alt="image" src="https://github.com/user-attachments/assets/eaaf9ea0-6b0d-436a-94f9-b9653dac2385" />
 
 
 ## Core Concepts
@@ -236,7 +236,7 @@ Finally, we click Apply Configuration on both machines to activate the new netwo
 <img width="1733" height="799" alt="image" src="https://github.com/user-attachments/assets/f74907f4-aa96-403a-9b6e-cd1cc50f0e28" />
 
 And you have this infrastructure : 
-<img width="990" height="692" alt="image" src="https://github.com/user-attachments/assets/6a413a4c-2819-4554-9eeb-9af552aaa0ac" />
+<img width="1054" height="760" alt="image" src="https://github.com/user-attachments/assets/3c849b6d-4fae-47e7-a067-f61cd7e5000a" />
 
 
 ## Cluster Creation

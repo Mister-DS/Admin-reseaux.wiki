@@ -85,6 +85,7 @@ When you initialize your Windows server, the server is in _stand-alone_ mode. He
 <img width="881" height="354" alt="image" src="https://github.com/user-attachments/assets/9a02c1c4-e866-46a7-8a75-fadf5b109138" />
 
 **Give IP :**
+
 <img width="406" height="413" alt="image" src="https://github.com/user-attachments/assets/8aee3341-15ad-4831-add2-f832d32d1d33" />
 
 1. After give an IP and rename the server, we need to install _Active Directory Domain System_. Verify, all the management tools are selected. An Active Directory depends on the DNS service ton function. It's recommended to install the "DNS Server" on all domain controllers.
@@ -125,6 +126,7 @@ The role is installed but not activated :
 <img width="391" height="355" alt="image" src="https://github.com/user-attachments/assets/b57b42c5-7c4f-433a-8a6c-945a36297df5" />
 
 And we can create some groups or add a user to a group : 
+
 <img width="391" height="355" alt="image" src="https://github.com/user-attachments/assets/7e84b5fb-053c-4298-9ab3-363369e92430" />
 
 <img width="402" height="261" alt="image" src="https://github.com/user-attachments/assets/65ad73d6-6631-41e3-8494-90a8d6e2dc67" />

@@ -90,9 +90,11 @@ When you initialize your Windows server, the server is in _stand-alone_ mode. He
 1. After give an IP and rename the server, we need to install _Active Directory Domain System_. Verify, all the management tools are selected. An Active Directory depends on the DNS service ton function. It's recommended to install the "DNS Server" on all domain controllers.
 
 Final installation : 
+
 <img width="688" height="493" alt="image" src="https://github.com/user-attachments/assets/82fab1d1-67fa-459c-9b04-1b2e3c1ab178" />
 
 The role is installed but not activated : 
+
 <img width="341" height="391" alt="image" src="https://github.com/user-attachments/assets/f1779402-d3fc-4b63-9548-f4f3c586e851" />
 
 2. After the installation, we created a new forest. But for a new forest, we don't have the choice we need to activate the DNS server and Global Catalog (GC), and it cannot be made into a RODC(read-only domain controller). 

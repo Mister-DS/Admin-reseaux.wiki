@@ -122,6 +122,13 @@ The role is installed but not activated :
 2. We need to create a new user, and add his name : 
 <img width="391" height="355" alt="image" src="https://github.com/user-attachments/assets/b57b42c5-7c4f-433a-8a6c-945a36297df5" />
 
+And we can create some groups or add a user to a group : 
+<img width="391" height="355" alt="image" src="https://github.com/user-attachments/assets/7e84b5fb-053c-4298-9ab3-363369e92430" />
+
+<img width="402" height="261" alt="image" src="https://github.com/user-attachments/assets/65ad73d6-6631-41e3-8494-90a8d6e2dc67" />
+
+
+
 
 
 

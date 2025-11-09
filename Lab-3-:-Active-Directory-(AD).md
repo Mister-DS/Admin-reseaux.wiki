@@ -55,6 +55,7 @@ Before start the Lab, we need some space because after we need to put large ISOs
 We begin by installing two VMs on the hypervisor 1 (hyps2201). We installed two Vms with Windows Server. One will play the role of a server and the other will be a client workstation. These two VMs must be in separate subnets. 
 
 Two VMs : 
+
 <img width="338" height="408" alt="image" src="https://github.com/user-attachments/assets/403d4535-c576-4bec-8b54-f85bd6a3eeb7" />
 
 1. To separate two VMs subnets, we need to create another Vlan to include a new VMs : 

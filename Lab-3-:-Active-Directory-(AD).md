@@ -40,6 +40,7 @@ A Active directory is use, to centralized control over our entire network. With 
 > Manages compatibility wich NT4 domains.
 > Master of times : The other DCs synchronize their clocks with the PDC Emulator, and the PDC clocks need to be perfect. 
 * **Infrastructure Master :** Responsible for updating objects in one domain that are linked to objects in another domain in the forest.
+* **SYSVOL :** It's a shared folder accessible to domain users that will be created automatically on the DC.
 
 
 ## Prerequisites
@@ -105,6 +106,19 @@ The role is installed but not activated :
 <img width="886" height="276" alt="image" src="https://github.com/user-attachments/assets/c66ad300-0503-454d-83a2-7c541e9b304c" />
 
 <img width="825" height="497" alt="image" src="https://github.com/user-attachments/assets/8294caa9-91e5-49e6-899f-4ec85bd8b50e" />
+
+6. We can choose the location of system directory used by Active Directory. _Database Folder_ & _Log Folder_ indicate where the files that make up the Active Directory database will be stored.
+
+7. Check about the DNS and the DHCP : 
+<img width="1096" height="620" alt="image" src="https://github.com/user-attachments/assets/d270aa2d-157b-4aec-8746-a240e83e081c" />
+
+<img width="1096" height="620" alt="image" src="https://github.com/user-attachments/assets/9ee3189f-4f1d-43dd-a963-099deeddb4e3" />
+
+### Managing AD with the ADUC Console : 
+
+1. In the server Manager of your Windows server, frome the `Tools` menu, open the `Active Directory Users and Computers` console. 
+<img width="643" height="445" alt="image" src="https://github.com/user-attachments/assets/a73bb69e-153e-4f99-95ec-f2e64b6da4b1" />
+
 
 
 

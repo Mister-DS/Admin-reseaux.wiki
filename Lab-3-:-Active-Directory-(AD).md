@@ -41,6 +41,7 @@ A Active directory is use, to centralized control over our entire network. With 
 > Master of times : The other DCs synchronize their clocks with the PDC Emulator, and the PDC clocks need to be perfect. 
 * **Infrastructure Master :** Responsible for updating objects in one domain that are linked to objects in another domain in the forest.
 * **SYSVOL :** It's a shared folder accessible to domain users that will be created automatically on the DC.
+* **NTP :** Network Time Protocol client in Windows is a built-in service, known as the Windows Time service. Its main job is to automatically synchronize your computer's system clock with an accurate time source.
 
 
 ## Prerequisites
@@ -131,6 +132,97 @@ And we can create some groups or add a user to a group :
 <img width="391" height="355" alt="image" src="https://github.com/user-attachments/assets/7e84b5fb-053c-4298-9ab3-363369e92430" />
 
 <img width="402" height="261" alt="image" src="https://github.com/user-attachments/assets/65ad73d6-6631-41e3-8494-90a8d6e2dc67" />
+
+3. After that, we need to rename the device to differentiate them.
+
+### Client : 
+<img width="355" height="414" alt="image" src="https://github.com/user-attachments/assets/3525cb49-b32c-495e-a315-5fa37ee81603" />
+
+<img width="355" height="414" alt="image" src="https://github.com/user-attachments/assets/f4edbdec-765c-456d-892f-e7a114e83cff" />
+
+and give an IP to the client : 
+
+<img width="355" height="414" alt="image" src="https://github.com/user-attachments/assets/79b8a3a9-c32a-4980-9643-704427af8b12" />
+
+4. Try and apply the domain to the client device : 
+
+In this part, we configure the Active Directory and as the DNS Server and we try the domain : 
+
+<img width="808" height="317" alt="image" src="https://github.com/user-attachments/assets/9f6cc199-69e1-4e30-a2ee-22f6039468f0" />
+
+In this picture we add the domain to the client devices and we give an username and password to give an access with permission to our domain 
+<img width="624" height="378" alt="image" src="https://github.com/user-attachments/assets/64f742c2-2c26-475f-8b1a-7ac04d2e9e1c" />
+
+And the confirmation the device is in the domain 
+<img width="373" height="222" alt="image" src="https://github.com/user-attachments/assets/9c9b5dbd-e7d3-4c23-9713-ca8b294a1b72" />
+
+5. In the ADUC, you can see your new device and the next step is to moove the device into you computer directory : 
+
+<img width="586" height="363" alt="image" src="https://github.com/user-attachments/assets/c9bfd6e1-4c9c-416e-a2b2-9235bc4b766f" />
+
+6. Check if you can connect to the client workstation with your user account create before.
+<img width="652" height="507" alt="image" src="https://github.com/user-attachments/assets/589243e1-72cb-4f86-9c14-01906e327e21" />
+
+
+### 3. Domain Management : 
+
+1. In the Group Policy Management you can see and manage your forest, and on the forest > domains > stu22.lab, you can see your information like : 
+
+* Precedence 
+* GPO 
+* Location 
+* GPO Status 
+* WIMI Filter
+
+<img width="650" height="471" alt="image" src="https://github.com/user-attachments/assets/349d75f8-1cd5-4081-a4f8-0c7ccaed3ee0" />
+
+<img width="650" height="471" alt="image" src="https://github.com/user-attachments/assets/66b2d09b-135a-4250-a945-308a1b9db229" />
+
+2. If you want to edit your GPO, you need to go into Group Policy Management, selected your forest > preference > right click > edit, and you arrived in Group Policy Management Editor 
+
+<img width="650" height="471" alt="image" src="https://github.com/user-attachments/assets/63f6a842-8ab8-4980-b155-b31b57a0780e" />
+
+3. You can Enabled/Disabled the password complexity, for that you go on _computer configuration_ > _Policies_ > _Windows Settings_ > _Security Settings_ > _Account_ > _Password_
+
+<img width="650" height="471" alt="image" src="https://github.com/user-attachments/assets/d28577d1-8528-4cb0-b26b-b77c6f43e254" />
+
+<img width="650" height="471" alt="image" src="https://github.com/user-attachments/assets/d9b6b5c5-77c0-402a-a6cc-f3ca7fe9d42f" />
+
+4. You can create a new GPO into your domain to create a new Domain NTP Service: 
+<img width="539" height="394" alt="image" src="https://github.com/user-attachments/assets/7572896c-0e1e-4af5-8255-ce7c73f32597" />
+
+5. Configure the Windows NTP Client : 
+
+<img width="592" height="543" alt="image" src="https://github.com/user-attachments/assets/bf60c4fd-b0ec-41f7-8e5d-f0d16715b37c" />
+
+6. Create a new GPO, but this time it's to Allow RDP for Students : 
+
+<img width="530" height="345" alt="image" src="https://github.com/user-attachments/assets/c3a891ba-4e6f-45e9-8f30-bf25f4f0c672" />
+
+And in this section you can Enabled/Disabled to allow users to connect remotely by using Remote Desktop Services and see different names in the list : 
+
+<img width="591" height="554" alt="image" src="https://github.com/user-attachments/assets/b2f18d2f-80ed-49ec-b2e5-e3caa21c2392" />
+
+<img width="456" height="225" alt="image" src="https://github.com/user-attachments/assets/df8c7deb-959e-4edf-b5ef-5616c6a817b1" />
+
+7. For finish, you can see if your policy is activate or not : 
+
+<img width="582" height="224" alt="image" src="https://github.com/user-attachments/assets/ecb776e2-f138-456c-8bb1-0f75f1243441" />
+
+### 4. Questions : 
+
+* **What does the acronym "fsmo" stand for in this course ? :** 
+
+* **What is a GPO ? What is it for ? :** A GPO (Group Policy Object), is a virtual collection of policy settings. It is used by administrators to centrally manage and configure settings for users and computers.
+
+* **In User Groups, what is the difference between a Security Group and a Distribution
+Group? What are the possible scopes of a Security Group and what does each
+scope mean? :**  
+
+
+
+
+
 
 
 

@@ -59,24 +59,44 @@ Two VMs :
 
 <img width="338" height="408" alt="image" src="https://github.com/user-attachments/assets/403d4535-c576-4bec-8b54-f85bd6a3eeb7" />
 
-1. To separate two VMs subnets, we need to create another Vlan to include a new VMs : 
+To separate two VMs subnets, we need to create another Vlan to include a new VMs :
 
 To create VMs is identical to the one and detailed in our [Lab 1: Installation and discovery of the Proxmox hypervisor](https://github.com/Mister-DS/Admin-reseaux/wiki/Lab-1:-Installation-and-discovery-of-the-Proxmox-hypervisor#vlan-configuration-validation-).
 
 <img width="1269" height="423" alt="image" src="https://github.com/user-attachments/assets/44bea83e-c40d-48aa-91a2-53f38882311c" />
 
-2. We need to give an IP address to new VLAN :
-<img width="1229" height="817" alt="image" src="https://github.com/user-attachments/assets/a2f04a5e-c012-41b3-8665-9a7d297b8127" />
+We need to give an IP address to new VLAN : <img width="1229" height="817" alt="image" src="https://github.com/user-attachments/assets/a2f04a5e-c012-41b3-8665-9a7d297b8127" />
 
-3. We select an image to set up the Windows server : 
+Configuring the VM with Windows and VirtIO Drivers
+
 <img width="1095" height="617" alt="image" src="https://github.com/user-attachments/assets/c5b2cbc2-ee1a-4a93-b4d3-d6db41b2799e" />
 
-4. An select location ton install the server and the driver to show hardware :
+When creating the VM in Proxmox, we attach the Windows Server installation ISO.
+
+However, as specified in the lab document, Windows does not natively have the drivers for Proxmox's high-performance virtual hardware (VirtIO). We must therefore attach a second ISO, virtio-win.iso, which contains these essential drivers.
+
+
+Manually Loading Drivers During Installation
+
+When it's time to install Windows, we get to the disk selection screen. As expected, no hard drive is visible because the driver is missing.
+
 <img width="1095" height="617" alt="image" src="https://github.com/user-attachments/assets/a7a7cb61-c94d-4743-b46e-a81353979aa5" />
+
+To solve this problem:
+
+We click on "Load Driver".
+
+We browse to the second CD drive (the one containing virtio-win.iso).
+
+We select the correct driver for the disk controller (e.g., the vioscsi driver).
+
+Once the driver is loaded, the 50GB virtual hard drive appears, and we can continue the installation.
 
 <img width="1095" height="617" alt="image" src="https://github.com/user-attachments/assets/26ae711e-be79-4a68-b824-dbb05390a249" />
 
-### That's all interfaces we have after the Lab : 
+Important note: We had to repeat a similar operation after Windows was installed. The virtual network card ("Ethernet Controller") was also not recognized. We had to go into the Device Manager to manually install the network driver (e.g., NetKVM) from the same virtio-win.iso.
+
+That's all interfaces we have after the Lab :
 <img width="1229" height="468" alt="image" src="https://github.com/user-attachments/assets/792e10f1-dab1-4984-bdbd-1f406dbaa09e" />
 
 ### 2. Installation of a Domain controller 

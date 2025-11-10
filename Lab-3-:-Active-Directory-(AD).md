@@ -1,4 +1,4 @@
-# Proxmox Clustering and SAN
+# Proxmox Active Directory
 
 **Author** : Nathan Colson, Arnaud Vandermeulen and Simon Dierickx
 
@@ -9,7 +9,7 @@
 
 ## Introduction
 
-In this lab, we will continue from our initial setup to build a high-availability Proxmox cluster. This involves connecting our two Proxmox servers so they function as a single entity and configuring shared storage to allow for advanced features like live migration.
+In this lab, we will continue from our initial setup to build a Active Directory. This involves connecting our two Proxmox servers so they function as a single entity and configuring shared storage to allow for advanced features like live migration.
 
 
 ## Infrastructure Overview

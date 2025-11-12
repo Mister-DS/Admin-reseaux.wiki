@@ -1,6 +1,7 @@
 # Domain Controller (DC) and FSMO Roles
 
 **Authors** : Nathan Colson, Arnaud Vandermeulen and Simon Dierickx
+
 **Date** : 10/11/2025
 
 ---
@@ -71,3 +72,9 @@ These roles must be unique within each separate domain within the forest.
     * **Function** : Responsible for updating **cross-domain object references (*phantoms*)** when an object is moved, renamed, or deleted between domains.
     * **Impact** : Ensures that group memberships and object references remain accurate, particularly when a security group in one domain includes members from another domain.
     * **Configuration Note** : The Infrastructure Master should **not** reside on a Global Catalog (GC) server unless the entire domain is composed of GC servers or the AD Recycle Bin is enabled. Placing the IM on a non-GC ensures it can properly identify and update object references that span domain boundaries.
+
+---
+
+## III. Editorial Note and Correction
+
+This documentation was initially drafted by the designated authors. An Artificial Intelligence (AI) tool was subsequently used for **rewording**, **translation** of certain sections, as well as for **spellchecking** and **grammar correction** to ensure optimal technical quality and accuracy.

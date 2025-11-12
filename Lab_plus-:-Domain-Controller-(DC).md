@@ -17,4 +17,15 @@ A domain controller is a server that responds to security authentication request
 >The DC give/centralized a point of management, this centralization simplifies administrative task like create a user account, reset password and manage group policies. 
 
 * **Replication and Redundancy :**
->
+>The DC is used to replicate data among themselves. With that, every DC about one domain have the same information. This thing, improves fault tolerance and information security. 
+
+* **Security and Policy Enforcement :**
+>DCs enforce security policies across the network. They manage Group Policy Objects (GPOs), to defined the security settings and the configurations for users and computers.
+
+* **Directory Services :**
+>The DC gives some directory services through Active Directory (AD). AD is a directory service that stores information about network
+
+### Key Components of Domain Controllers : 
+
+* **Active Directory (AD) :**
+> 

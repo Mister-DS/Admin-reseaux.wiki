@@ -77,4 +77,4 @@ These roles must be unique within each separate domain within the forest.
 
 ## III. Editorial Note and Correction
 
-This documentation was initially drafted by the designated authors. An Artificial Intelligence (AI) tool was subsequently used for **rewording**, **translation** of certain sections, as well as for **spellchecking** and **grammar correction** to ensure optimal technical quality and accuracy.
+Note: Gemini was used to assist with spelling and syntax review for this documentation.

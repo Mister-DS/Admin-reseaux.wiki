@@ -94,7 +94,7 @@ Once the VM is installed and rebooted, log in to the console with the user and p
     * Type the command `ping 1.1.1.1`
     * You should receive replies, confirming your VM has internet access through your firewall.
 
-`Mettre image de ping`
+<img width="575" height="213" alt="image" src="https://github.com/user-attachments/assets/b20e4a05-22a5-44ed-80fc-c939f0a89ea6" />
 
 
 ***

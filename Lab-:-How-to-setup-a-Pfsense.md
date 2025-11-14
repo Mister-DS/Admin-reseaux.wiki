@@ -8,23 +8,23 @@ This guide walks you through the complete installation and configuration of a pf
 
 ---
 
-## 1. Prerequisites
+## 1. Requirements
 
-Before you begin, ensure you have the following:
-* Access to your hypervisor (e.g., Proxmox).
-* A virtual machine (VM) ready for the pfSense installation (e.g., `fwns2201`).
-* A clear IP addressing plan for your different networks (WAN, LAN/Management, VM Network).
+ Make sure you have the following before you start:
+ * Having access to your hypervisor (Proxmox, for example).
+ * A virtual machine (VM), such as `fwns2201`, that is prepared for the pfSense installation.
+ * A well-defined IP addressing strategy for each of your networks (WAN, LAN/Management, and VM Network).
 
 
 ***
 
 
-## 2. Installation and Interface Identification
+## 2. Configuration and Interface Recognition
 
-1.  **Start the VM**: Boot the pfSense VM and open the console to begin the standard installation.
-2.  **Identify Interfaces**: Before configuring pfSense, you *must* know which virtual interface corresponds to which network.
-    * From your hypervisor (Proxmox), go to the **Hardware** tab of your pfSense VM (e.g., `fwns2201`).
-    * Note the MAC address for each interface (net0, net1, net2) and the bridge it's connected to (stuWan, stuMgm, stuVmNet).
+1. **Start the VM**: To start the standard installation, boot the pfSense VM and open the console.
+2. **Identify Interfaces** You *must* be aware of which virtual interfaces are associated with which networks prior to configuring pfSense.
+    * Navigate to the **Hardware** tab of your pfSense virtual machine (e.g., `fwns2201`) from your hypervisor (Proxmox).
+    * Keep track of each interface's MAC address (net0, net1, net2) as well as the bridge to which it is connected (stuWan, stuMgm, stuVmNet).
 
 <img width="723" height="360" alt="image" src="https://github.com/user-attachments/assets/de08f460-74e5-4c4e-83fd-e1ead5a7ddc5" />
 
@@ -32,32 +32,24 @@ Before you begin, ensure you have the following:
 ***
 
 
-## 3. Base Configuration (CLI)
+## 3. Configuring the Base (CLI)
 
-After installation, pfSense reboots and presents you with a console (CLI) for initial setup.
+ Following installation, pfSense reboots and displays a console (CLI) for initial configuration.
 
-1.  **Assign Interfaces**:
-    * pfSense will ask you to assign your interfaces (e.g., `vtnet0`, `vtnet1`...). Use the MAC addresses you noted in step 2 to match them correctly.
-    * **WAN**: Assign the interface connected to your external network (`stuWan`).
-    * **LAN**: Assign the interface connected to your management network (`stuMgm`).
-    * **OPT1**: Assign the interface for your VM network (`stuVmNet`).
+1. pfSense will ask you to assign your interfaces (such as `vtnet0` and `vtnet1`).  Make sure they match by using the MAC addresses you wrote down in step 
+     * **WAN**: Designate the interface (`stuWan`) that is linked to your external network.
+     * **LAN**: Designate the interface that is linked to your management network (`stuMgm`).
+     * **OPT1**: Set up your virtual machine network's interface (`stuVmNet`).
 
-2.  **Set IP Addresses**:
-    * From the CLI menu, choose option **2) Set interface(s) IP address**.
-    * **Configure WAN (Interface 1)**:
-        * `Configure IPv4 address via DHCP?`: **n**
-        * `New WAN IPv4 address`: **172.31.90.22/24** (Adjust to your addressing plan)
-        * `Upstream gateway address`: **172.31.90.254** (Adjust to your addressing plan)
-        * `Enable the DHCP server on WAN?`: **n**
-    * **Configure LAN (Interface 2)**:
-        * `New LAN IPv4 address`: **172.31.80.222/24** (Adjust to your addressing plan)
-        * `Upstream gateway address`: <ENTER> (for none)
-        * `Enable the DHCP server on LAN?`: **n**
+2. **Configure IP Addresses**: *  Select the option **2) Set interface(s) IP address** from the CLI menu. Set up WAN (Interface 1)**: *  `Set up an IPv4 address using DHCP?`: **n** *  **172.31.90.22/24** is the new WAN IPv4 address.  (Adapt to your addressing strategy.)
+         *  The address of the upstream gateway is **172.31.90.254**.  (Adapt to your addressing strategy.)
+         *  `Enable the DHCP server on WAN?`: **n** * ** Set up LAN (Interface 2)**: *  **172.31.80.222/24** is the new LAN IPv4 address.  (Adapt to your addressing strategy.)
+         *  `Upstream gateway address`: <ENTER> (none)
+         *  `Activate the DHCP server on the local area network? : **n**
 
-> **Warning**
-> Do not enable the DHCP server on *any* interface during this initial setup.
+> **Caution**   During this initial setup, do not enable the DHCP server on *any* interface.
 
-Here is the final result in the console once the interfaces are assigned and the IPs are configured:
+ After the interfaces are assigned and the IPs are configured, the console displays the following final result:
 
 <img width="1085" height="635" alt="image" src="https://github.com/user-attachments/assets/91ed580f-6350-4b48-b18e-606ad8665dbb" />
 
@@ -65,14 +57,14 @@ Here is the final result in the console once the interfaces are assigned and the
 ***
 
 
-## 4. First Access to the Web Interface (GUI)
+## 4.  Initial Web Interface (GUI) Access
 
-1.  **Login**: From a machine on the same management network (LAN/MGM), open a browser and enter the IP address you just configured for the LAN:
-    `http://172.31.80.222`
-2.  **Credentials**: Log in with the default credentials:
-    * Username: `admin`
-    * Password: `pfsense`
-3.  **Change Password**: Follow the initial setup wizard to immediately change the `admin` password for security.
+ 1.   **Login**: Open a browser on a computer connected to the same management network (LAN/MGM) and type in the IP address you just set up for the LAN:
+ `http://172.31.80.222`
+ 2.   **Credentials**: Enter the standard login information:
+ * Login name: `admin`
+ * Password: `pfsense`
+ 3.   **Change Password**: To ensure security, change the `admin` password right away by following the initial setup wizard.
 
 <img width="1086" height="655" alt="unnamed" src="https://github.com/user-attachments/assets/15eff1e2-8f5a-4a5a-a223-6660540748e0" />
 
@@ -90,22 +82,22 @@ Here is the final result in the console once the interfaces are assigned and the
 ***
 
 
-## 5. Create a VM Network (VLAN)
+## 5. Establish a virtual machine network (VLAN)
 
-We will create a "tagged" virtual network to isolate our VM traffic.
+ To separate our virtual machine traffic, we will establish a "tagged" virtual network.
 
-1.  Go to **Interfaces > Assignments > VLANs**.
-2.  Click the **Add** button on the right to create a new VLAN.
+ 1. Select **Interfaces > Assignments > VLANs**.
+ 2. To create a new VLAN, click the **Add** button on the right.
 
-<img width="1171" height="319" alt="unnamed" src="https://github.com/user-attachments/assets/da8bc3ac-f289-45b3-8d08-6a1eaaa5e1a4" />
+ <img width="1171" height="319" alt="unnamed" src="https://github.com/user-attachments/assets/da8bc3ac-f289-45b3-8d08-6a1eaaa5e1a4" />
 
-> **Note:** This image shows VLANs that have already been created for other labs. Your list will be empty at this stage.
+ > **Note:** This picture displays VLANs that have previously been set up for other labs.  At this point, your list will be empty.
 
-3.  On the **VLAN Configuration** screen, fill in the fields:
-    * **Parent Interface**: Select your VM network interface (e.g., `VMNet` or `vtnet2`).
-    * **VLAN Tag**: `220` (or your chosen number).
-    * **Description**: `VM_Network` (or a descriptive name).
-4.  Click **Save**.
+ 3. Complete the following fields on the **VLAN Configuration** screen:
+     * **Parent Interface**:  Choose your virtual machine network interface, such as `VMNet` or `vtnet2`.
+     * **VLAN Tag**: `220` (or your chosen number).
+     * **Description**: `VM_Network` (or a name that describes it).
+ 4. Select **Save**.
 
 <img width="1169" height="412" alt="unnamed" src="https://github.com/user-attachments/assets/a8024948-5fd3-447e-a521-1f518b0f8c10" />
 
@@ -113,54 +105,49 @@ We will create a "tagged" virtual network to isolate our VM traffic.
 ***
 
 
-## 6. Configure the VLAN Interface
+## 6. Set up the VLAN interface
 
-Now that the VLAN is created, we must assign it to an interface so we can enable it and give it an IP address.
+ After the VLAN has been created, it needs to be assigned to an interface in order to be enabled and assigned an IP address.
 
-1.  **Assign the Interface**:
-    * Return to the **Interfaces > Assignments** tab.
-    * At the bottom, in the "Available network ports" section, you should see your new VLAN (e.g., "VLAN 220 on vmnet...").
-    * Click the **+ Add** button next to it to assign it. It will appear in the main list with a new name (e.g., `OPT2`).
-    * Click **Save**.
+1.  **Assign the Interface**: * Go back to the tab labeled **Interfaces > Assignments**.
+     *  Your new VLAN should appear at the bottom under "Available network ports" (e.g., "VLAN 220 on vmnet...").
+     *  To assign it, click the **+ Add** button next to it.  It will have a new name (such as `OPT2`) when it appears in the main list.
+     * Press **Save**.
 
-<img width="1186" height="609" alt="unnamed" src="https://github.com/user-attachments/assets/7f283b58-1569-48ac-b2e3-e2a9d41b4514" />
+ <img width="1186" height="609" alt="unnamed" src="https://github.com/user-attachments/assets/7f283b58-1569-48ac-b2e3-e2a9d41b4514" />
 
-> **Note:** In this image, the interface has already been assigned and named `VlanServer`. When you first add it, it will likely be named `OPT2` or `OPT3`. You can click on its name to edit it.
+**Note:**   The name `VlanServer` has already been assigned to the interface in this image.   When you first add it, it will most likely be called `OPT2` or `OPT3`.   You can click on it to change its name.
 
-2.  **Configure the Interface**:
-    * Click on the name of the new interface (e.g., `OPT2` or `VlanServer`) to open its configuration page.
-    * Check the **Enable** box (Enable interface).
-    * **IPv4 Configuration Type**: `Static IPv4`.
-    * **IPv4 Address**: Enter the IP address that will be the gateway for your VMs (e.g., `10.22.0.254`) and select the subnet mask (`/24`).
-    * Click **Save**.
+ 2. **Configure the Interface**: * To access the configuration page for the new interface, click on its name (for example, `OPT2` or `VlanServer`).
+     *  To enable the interface, check the **Enable** box.
+     * `Static IPv4` is the IPv4 configuration type.
+     * **IPv4 Address**:  Choose the subnet mask (`/24`) and enter the IP address that will serve as your virtual machines' gateway (e.g., `10.22.0.254`).
+     * Press **Save**.
 
-<img width="1156" height="777" alt="unnamed" src="https://github.com/user-attachments/assets/94fd27e0-7fab-4690-9eb7-c6820beea16d" />
+ <img width="1156" height="777" alt="unnamed" src="https://github.com/user-attachments/assets/94fd27e0-7fab-4690-9eb7-c6820beea16d" />
 
-3.  **Apply Changes**: An **Apply Changes** button will appear at the top of the page. Click it to activate the new interface.
+ 3. **Apply Changes**: At the top of the page, there will be a **Apply Changes** button.  To make the new interface active, click it.
 
 
 ***
 
 
-## 7. Firewall Configuration
+## 7. Configuring a Firewall
 
-By default, pfSense blocks all traffic on new interfaces. We must create a rule to allow traffic from our VMs.
+ All traffic on new interfaces is blocked by default by pfSense.  To permit traffic from our virtual machines, we need to establish a rule.
 
-1.  Go to **Firewall > Rules**.
-2.  You will see tabs for all your interfaces (WAN, MGM, etc.). Click the tab for your new VLAN interface (e.g., **VLANSERVER** but you **OPT2**).
+ 1. Select **Firewall > Rules**.
+ 2. All of your interfaces (WAN, MGM, etc.) will be displayed as tabs.  To access your new VLAN interface (for example, **VLANSERVER** but you **OPT2**), click the corresponding tab.
 
-<img width="1189" height="295" alt="Sans titre" src="https://github.com/user-attachments/assets/f11f5c77-15c2-45e0-9361-daf8e4ad6c44" />
+ <img width="1189" height="295"  alt="Sans titre" src="https://github.com/user-attachments/assets/f11f5c77-15c2-45e0-9361-daf8e4ad6c44" />
 
-3.  Click the **+ Add** button (the one with an upward-facing arrow) to add a new rule.
-4.  On the **Edit Firewall Rule** page, configure the following:
-    * **Action**: `Pass`
-    * **Interface**: `VLANSERVER` (or your interface name)
-    * **Protocol**: `Any` (to allow all)
-    * **Source**: `Any`
-    * **Destination**: `Any`
-    * **Description**: `Allow all traffic from VMNet`
+ 3. To add a new rule, click the **+ Add** button (the one with the upward-facing arrow).
+ 4. Configure the following on the **Edit Firewall Rule** page:
+     * **Action**: `Pass`
+     * **Interface**: `VLANSERVER` or the name of your interface
+     * **Protocol**: {Any` (to allow all) * **Source**: {Any` * **Destination**: {Any` * **Description**: `Allow all traffic from VMNet`
 
-<img width="1153" height="778" alt="Sans titre" src="https://github.com/user-attachments/assets/94b1c50d-21e3-4d32-8a1a-cc13d729fd3e" />
+ <img width="1153" height="778" alt="Sans titre" src="https://github.com/user-attachments/assets/94b1c50d-21e3-4d32-8a1a-cc13d729fd3e" />
 
 > **Note:** In the image above, the protocol might show `TCP` by default. Be sure to change it to `Any` to allow all types of traffic, as shown in the final result.
 
@@ -175,23 +162,22 @@ By default, pfSense blocks all traffic on new interfaces. We must create a rule 
 ***
 
 
-## 8. DHCP Server Configuration
+## 8. Configuring a DHCP Server
 
-Finally, let's configure pfSense to automatically distribute IP addresses to your VMs on this new VLAN.
+ Lastly, let's set up pfSense to assign IP addresses to your virtual machines on this new VLAN automatically.
 
-1.  Go to **Services > DHCP Server**.
-2.  Click the tab for your new VLAN interface (e.g., **VLANSERVER**, but you **OPT2**).
+ 1. Select **Services > DHCP Server**.
+ 2. Select the new VLAN interface tab (for example, **VLANSERVER**, but you **OPT2**).
 
-<img width="1172" height="204" alt="Sans titre" src="https://github.com/user-attachments/assets/10c580c0-b975-4087-952b-5325b685c653" />
+ <img width="1172" height="204"  alt="Sans titre" src="https://github.com/user-attachments/assets/10c580c0-b975-4087-952b-5325b685c653" />
 
-3.  On the configuration page for your interface:
-    * Check the box **Enable DHCP server on VLANSERVER interface**.
-    * Scroll down to the **Primary Address Pool** section.
-    * Define the **Address Pool Range** for your VMs:
-        * Example: `10.22.0.50` (From) to `10.22.0.100` (To).
-4.  Click **Save** at the bottom of the page.
+ 3. On your interface's configuration page, check the box labeled **Enable DHCP server on VLANSERVER interface**.
+     *  To access the **Primary Address Pool** section, scroll down.
+     * Establish your virtual machines' **Address Pool Range**:
+         * For instance, `10.22.0.50` (From) to `10.22.0.100` (To).
+ 4. At the bottom of the page, click **Save**.
 
-<img width="1193" height="821" alt="Sans titre" src="https://github.com/user-attachments/assets/b87a8a38-175d-455a-ad2e-c803b3dd2510" />
+ <img width="1193" height="821"  alt="Sans titre" src="https://github.com/user-attachments/assets/b87a8a38-175d-455a-ad2e-c803b3dd2510" />
 
 Your pfSense firewall is now configured, secured, and ready to serve your virtual machine network!
 

@@ -38,7 +38,7 @@ Once rebooted, log in to the web interface (`https://172.31.80.122:8006`) to con
 
 We need to create three specific bridges. Go to **System > Network** and click **Create > Linux Bridge**.
 
-<img width="600" alt="Blank Linux Bridge creation dialog" src="image_ec9b3b.png" />
+<img width="601" height="265" alt="image" src="https://github.com/user-attachments/assets/cf5201bc-e7ef-4908-ae72-bba520c766e9" />
 
 Configure the bridges as follows:
 
@@ -62,13 +62,13 @@ This bridge acts as a virtual switch for your VMs.
 * **Bridge ports**: `ens19` (Interface connected to `stuVmNet`)
 * **VLAN aware**: **Checked** (Mandatory for network segmentation)
 
-<img width="700" alt="Configuration of vmnets bridge with VLAN aware checked" src="image_ec2a98.png" />
+<img width="790" height="466" alt="image" src="https://github.com/user-attachments/assets/659bfcda-a5f0-4eb9-b332-cb11326b786c" />
 
 Click **Apply Configuration** at the top of the window to activate these networks.
 
 You should see the following result with all bridges active:
 
-<img width="1079" alt="System > Network tab on hyps2202 showing the list of active bridges" src="image_ec9edd.png" />
+<img width="1298" height="372" alt="image" src="https://github.com/user-attachments/assets/485b9c8f-53bf-4ffe-89bc-e97d7c8720c5" />
 
 ---
 
@@ -88,7 +88,7 @@ Just like the first node, we need to configure a performant local storage space 
 
 You should see the status change to **ONLINE**, indicating the mirror is active.
 
-<img width="1079" alt="ZFS Status showing the Mirror-0 is online" src="image_ec1edc.png" />
+<img width="1078" height="1418" alt="image" src="https://github.com/user-attachments/assets/bfc86c09-156b-4f62-8ba3-542e4a74cf27" />
 
 ---
 
@@ -102,14 +102,14 @@ Before attempting to create or join a cluster, it is vital to verify that the ne
     ```bash
     ping 172.31.80.254
     ```
-    <img width="720" alt="Ping result from hyps2202 to the gateway" src="image_ecad9e.png" />
+    <img width="577" height="189" alt="image" src="https://github.com/user-attachments/assets/6af3e7b1-04e3-48b6-b246-e0d6d1e7be83" />
 
 3.  **Ping the First Node** (Critical for clustering):
     Type the command:
     ```bash
     ping 172.31.80.22
     ```
-    <img width="720" alt="Ping result from hyps2202 to the first node hyps2201" src="image_ecad67.png" />
+    <img width="574" height="220" alt="image" src="https://github.com/user-attachments/assets/45c852d4-c95a-47b9-ae69-beeda684c4ce" />
 
 If both pings are successful, your second hypervisor (`hyps2202`) is fully installed, configured, and ready to join the cluster!
 

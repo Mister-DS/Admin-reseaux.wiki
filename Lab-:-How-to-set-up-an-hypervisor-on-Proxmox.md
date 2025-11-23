@@ -58,7 +58,7 @@ To modify the **MTU** (Maximum Transmission Unit), you configure it directly wit
 3.  Locate the **MTU** field at the bottom left of the window.
 4.  Change the value from `1500` (default) to `9000` to enable Jumbo Frames.
 
-<img width="790" height="466" alt="image" src="https://github.com/user-attachments/assets/fdbf2b51-c6ef-4e87-82c2-966353235a9e" />
+<img width="790" height="466" alt="mtu" src="https://github.com/user-attachments/assets/9f123f8f-5802-408a-9d18-90296b6ff1b3" />
 
 ### B. Migration Bridge (`mig`)
 This network handles cluster communication and VM migration.

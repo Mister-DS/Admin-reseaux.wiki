@@ -4,7 +4,7 @@
 
 **Date** : 22/11/2025
 
-This guide details the steps to install and prepare the second Proxmox node (`hyps2202`), which is essential for creating the cluster.
+This guide details the steps to install and prepare the second Proxmox node (`hyps2202`).
 
 ---
 
@@ -47,7 +47,18 @@ This network is dedicated to iSCSI/SAN traffic.
 * **Name**: `san`
 * **IPv4/CIDR**: `10.250.0.122/24` (Dedicated storage IP)
 * **Bridge ports**: `ens21` (Interface connected to `stuSan`)
-* **MTU**: `9000` (Jumbo Frames for performance)
+* **MTU**: `9000`
+
+### How to configure the MTU?
+
+To modify the **MTU** (Maximum Transmission Unit), you configure it directly within the network interface or bridge settings window.
+
+1.  Navigate to **System > Network**.
+2.  Select the interface (e.g., the `san` bridge) and click **Edit** (or configure it during the **Create** step).
+3.  Locate the **MTU** field at the bottom left of the window.
+4.  Change the value from `1500` (default) to `9000` to enable Jumbo Frames.
+
+<img width="790" height="466" alt="image" src="https://github.com/user-attachments/assets/fdbf2b51-c6ef-4e87-82c2-966353235a9e" />
 
 ### B. Migration Bridge (`mig`)
 This network handles cluster communication and VM migration.
@@ -60,7 +71,7 @@ This bridge acts as a virtual switch for your VMs.
 * **Name**: `vmnets`
 * **IPv4/CIDR**: Leave empty (No IP).
 * **Bridge ports**: `ens19` (Interface connected to `stuVmNet`)
-* **VLAN aware**: **Checked** (Mandatory for network segmentation)
+* **VLAN aware**: **Checked**
 
 <img width="790" height="466" alt="image" src="https://github.com/user-attachments/assets/659bfcda-a5f0-4eb9-b332-cb11326b786c" />
 
@@ -85,6 +96,9 @@ Just like the first node, we need to configure a performant local storage space 
     * **Compression**: `on` (Recommended to save space)
     * **Disks**: Select the two available 16 GiB disks (usually `/dev/vdb` and `/dev/vdc`)
 5.  Click **Create**.
+
+<img width="812" height="434" alt="image" src="https://github.com/user-attachments/assets/f6d4d350-92f0-4b04-8a9a-1b37b4ae3072" />
+
 
 You should see the status change to **ONLINE**, indicating the mirror is active.
 

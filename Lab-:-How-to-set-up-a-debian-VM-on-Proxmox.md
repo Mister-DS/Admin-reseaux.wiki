@@ -1,4 +1,4 @@
-# How to set up a Pfsense Firewall
+# How to set up a debian VM on Proxmox
 
 **Author** : Nathan Colson, Arnaud Vandermeulen and Simon Dierickx
 

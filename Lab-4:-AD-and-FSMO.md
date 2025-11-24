@@ -19,7 +19,7 @@ The diagram below illustrates the target network infrastructure you will build.
 ### What is a Domain Controller : 
 A domain controller is a server that responds to security authentication requests within a Windows Server domain. DC is the central repository for computers, users and security information for a domain. 
 
-The others [Lab+ : Domain Controller (DC)](https://github.com/Mister-DS/Admin-reseaux/wiki/Lab_plus-:-Domain-Controller-(DC))
+The others [Lab : Domain Controller (DC)](https://github.com/Mister-DS/Admin-reseaux/wiki/Lab-:-Domain-Controller-(DC))
 
 ## Prerequisites
 

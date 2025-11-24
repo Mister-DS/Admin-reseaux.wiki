@@ -321,3 +321,8 @@ We attempted the cross-domain move using the following procedure:
 * **Explanation:** If UserToMove was a member of a group in the old domain, that group would point to a "phantom" ID. The Infrastructure Master is responsible for updating this ID to the user's new location . Without it, the group membership would remain broken (pointing to a non-existent object).
 
 *Note: In our lab environment, this impact is mitigated because all our Domain Controllers are also Global Catalogs (GC), which allows them to resolve these references locally without needing the Infrastructure Master.*
+
+
+## FSMO
+
+We explain this procedure [here](https://github.com/Mister-DS/Admin-reseaux/wiki/Lab-:-Common-procedure-to-transfer-FSMO-role-from-one-to-another-domain-controller)

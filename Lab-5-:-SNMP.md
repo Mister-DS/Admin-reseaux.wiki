@@ -163,6 +163,12 @@ il n'est pas activé de base donc il faut l'activer nous même
 Il n'est également pas autorisé sur le firewall, il faut donc l'activé.
 
 
+ajouté les 2 hyperviseurs dans le dashboard via le bouton + 
+
+<img width="1916" height="923" alt="image" src="https://github.com/user-attachments/assets/16d5b706-90fd-44d9-b250-31e65d1081b5" />
+
+
+
 
 <img width="1598" height="740" alt="image" src="https://github.com/user-attachments/assets/431e8122-c825-45a9-a075-68096809a7cc" />
 

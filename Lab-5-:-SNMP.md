@@ -175,4 +175,29 @@ ajouté les 2 hyperviseurs dans le dashboard via le bouton +
 <img width="1663" height="942" alt="image" src="https://github.com/user-attachments/assets/9e221e4c-5136-414c-b676-e5fd0fb21d4a" />
 
 
+Ensuite il fallait ajouter les 2 hyp, en cliquant sur add devices et en ajoutant leurs ip `10.22.0.253` et `10.22.0.252` 
 
+Seul problème on a du modifier 1 fichier sur chaque hyp pour pouvoir faire la connexion avec libreNMS 
+
+Voici le rappel rapide des étapes à faire sur hyps2202 :
+
+    Connecte-toi dessus (SSH ou Console).
+
+    Installe le service :
+
+`apt install snmpd -y`
+
+Configure le fichier :
+```
+nano /etc/snmp/snmpd.conf
+
+    Change agentAddress pour écouter partout (udp:161,udp6:[::1]:161).
+
+    Change rocommunity pour mettre public (sans restrictions).
+``` 
+Redémarre le service :
+
+`systemctl restart snmpd`
+
+
+<img width="1919" height="345" alt="image" src="https://github.com/user-attachments/assets/75e236d0-2dd6-441e-9ba6-d881c85dee4d" />

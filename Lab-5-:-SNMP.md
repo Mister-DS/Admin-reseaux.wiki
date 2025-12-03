@@ -1,8 +1,8 @@
 # SNMP
 
-**Author** : Nathan Colson, Simon Dierickx and Arnaud Vandermeulen
+**Author**: Nathan Colson, Simon Dierickx and Arnaud Vandermeulen
 
-**Date** : 24/11/2025
+**Date**: 24/11/2025
 
 
 ***
@@ -13,17 +13,17 @@ The objective is to deploy a LibreNMS monitoring solution for a Proxmox infrastr
 
 
 ## Installation 
-For the first step, is to install LibreNMS on our VM. Go on this website to have the doc [LibreNMS ](https://docs.librenms.org/Installation/Install-LibreNMS/)
+For the first step, we need to install LibreNMS on our VM. Go to this website to access the documentation [[LibreNMS](https://docs.librenms.org/Installation/Install-LibreNMS/)](https://docs.librenms.org/Installation/Install-LibreNMS/)
 
-On a voulu se connecter en ssh, cependant, il était pas installé. On a donc du repasser en root pour pouvoir ajouter le user de notre vm dans le groupe sudo via la commande `usermod -aG sudo <username>`. Cependant dans le root on avait un soucis on ne pouvais pas faire `sudo apt update`. On a du modifier les fichiers de configuration via cette commande `sudo nano /etc/apt/sources.list`. Dedans, il suffit de mettre en commentaire la ligne (`deb cdrom:[Debian GNU/Linux ...`) et de rajouter ces lignes dans le fichier : 
+We wanted to connect via SSH, however, it wasn't installed. So we had to switch back to root to be able to add our VM user to the sudo group using the command `usermod -aG sudo <username>`. However, in root we had an issue where we couldn't run `sudo apt update`. We had to modify the configuration files using this command `sudo nano /etc/apt/sources.list`. Inside, you just need to comment out the line (`deb cdrom:[Debian GNU/Linux ...`) and add these lines to the file:
 
 `deb http://deb.debian.org/debian trixie main contrib non-free-firmware
 deb http://deb.debian.org/debian trixie-updates main contrib non-free-firmware
 deb http://security.debian.org/debian-security trixie-security main contrib non-free-firmware`
 
-Enregistrer et quitter
+Save and exit
 
-Une fois ça fait, on a du reboot la vm, puis une fois connecté, on a du installer ssh afin de pouvoir se connecter via les commandes 
+Once that was done, we had to reboot the VM, then once connected, we had to install SSH to be able to connect using the commands:
 
 `apt update
 apt install openssh-server -y
@@ -32,101 +32,101 @@ systemctl enable ssh
 systemctl status ssh`
 
 
-Une fois la commande faite, nous nous somme connecté en ssh au serveur en trouver l'ip en tapant `ip a` et en prenant l'ip de l'interface 18, et en tapant `ssh nom_utilisateur@ip_de_la_vm` et finir par entrer le mot de passe. 
+Once the command was executed, we connected via SSH to the server by finding the IP by typing `ip a` and taking the IP of interface 18, and typing `ssh username@vm_ip` and finally entering the password.
 
-Une fois dessus, on a du installer LibreNMS via cette commande 
+Once there, we had to install LibreNMS using this command:
 
 `apt install acl ca-certificates curl fping git graphviz imagemagick lsb-release mariadb-client mariadb-server mtr-tiny nginx-full nmap php-cli php-curl php-fpm php-gd php-gmp php-mbstring php-mysql php-snmp php-xml php-zip python3-command-runner python3-dotenv python3-pip python3-psutil python3-pymysql python3-redis python3-setuptools python3-systemd rrdtool snmp snmpd unzip wget whois`
 
-2. étape suivante, est d'ajouter un utilisateur libreNMS via la commande : `useradd librenms -d /opt/librenms -M -r -s "$(which bash)"`
-3. Installer LibreNMS : 
+2. Next step is to add a LibreNMS user using the command: `useradd librenms -d /opt/librenms -M -r -s "$(which bash)"`
+3. Install LibreNMS:
 
 `cd /opt
 git clone https://github.com/librenms/librenms.git`
 
-4. Il faut ajouter les permissions avec ces commandes : 
+4. You need to add the permissions with these commands:
 
 `chown -R librenms:librenms /opt/librenms
 chmod 771 /opt/librenms
 setfacl -d -m g::rwx /opt/librenms/rrd /opt/librenms/logs /opt/librenms/bootstrap/cache/ /opt/librenms/storage/
 setfacl -R -m g::rwx /opt/librenms/rrd /opt/librenms/logs /opt/librenms/bootstrap/cache/ /opt/librenms/storage/`
 
-5. Installer les dépendances PHP via cette commande : `sudo su - librenms`
+5. Install PHP dependencies using this command: `sudo su - librenms`
 
-6. Ensuite on a essayer de run le composer wrapper via ces commandes : 
+6. Then we tried to run the composer wrapper using these commands:
 
 `./scripts/composer_wrapper.php install --no-dev
 exit`
 
-Mais il est probable que ça ne fonctionne pas à cause du proxy, et il faut donc l'installer manuellement via ça : 
+But it's likely that it won't work because of the proxy, so you need to install it manually using this:
 
 `wget https://getcomposer.org/composer-stable.phar
 mv composer-stable.phar /usr/bin/composer
 chmod +x /usr/bin/composer`
 
  
-### Partie Time zone : 
-On a configurer la partie pour la time zone. Elle garantit que l'heure des alertes et des graphiques correspond exactement à l'heure réelle des incidents pour permettre un dépannage efficace. Et pour ça, on a exécuté les commandes : 
+### Time zone section:
+We configured the time zone section. It ensures that the time of alerts and graphs corresponds exactly to the actual time of incidents to allow for effective troubleshooting. To do this, we executed the commands:
 
 `vi /etc/php/8.4/fpm/php.ini
 vi /etc/php/8.4/cli/php.ini`
 
-et configurer le système comme ceci : 
+and configured the system like this:
 
 `timedatectl set-timezone Etc/UTC`
 
 
-### Maria DB : 
+### MariaDB:
 
-On a mis en place Maria DB, pour commencer voici les commandes : 
+We set up MariaDB. To start, here are the commands:
 
 `vi /etc/mysql/mariadb.conf.d/50-server.cnf`
 
-ajouter : 
+add:
 
 `innodb_file_per_table=1
 lower_case_table_names=0`
 
-restart maria db : 
+restart MariaDB:
 
 `systemctl enable mariadb
 systemctl restart mariadb`
 
-start client : 
+start client:
 
 `mysql -u root`
 
-créer votre première table : 
+create your first table:
 
 `CREATE DATABASE librenms CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 CREATE USER 'librenms'@'localhost' IDENTIFIED BY 'password';
 GRANT ALL PRIVILEGES ON librenms.* TO 'librenms'@'localhost';
 exit`
 
-### Configuration PHP-FPM
+### PHP-FPM Configuration
 
 1. `cp /etc/php/8.4/fpm/pool.d/www.conf /etc/php/8.4/fpm/pool.d/librenms.conf
 vi /etc/php/8.4/fpm/pool.d/librenms.conf`
 
-2. changer www en librenms 
+2. change www to librenms
 
 `[librenms]`
 
-3. changer le user et le group en librenms : 
+3. change the user and group to librenms:
 `user = librenms
 group = librenms`
 
-4. changer pour un chemin unique 
+4. change to a unique path
 
 `listen = /run/php-fpm-librenms.sock`
 
-### Configuruer le serveur web 
+### Configure the web server
 
-1. Conteneur nginx : 
+1. Nginx container:
 
 `vi /etc/nginx/sites-enabled/librenms.vhost`
 
-2. ajouter la config suivante dans le server-name : 
+2. add the following config in the server-name:
 
 `server {
  listen      80;
@@ -150,20 +150,20 @@ group = librenms`
  }
 }`
 
-3. Supprimer et relancer : 
+3. Delete and restart:
 
 `rm /etc/nginx/sites-enabled/default
 systemctl reload nginx
 systemctl restart php8.4-fpm`
 
 ### SELinux
-il n'est pas activé de base donc il faut l'activer nous même 
+it's not enabled by default so we need to enable it ourselves
 
-### Ajouter dans le firewall
-Il n'est également pas autorisé sur le firewall, il faut donc l'activé.
+### Add to the firewall
+It's also not allowed in the firewall, so we need to enable it.
 
 
-ajouté les 2 hyperviseurs dans le dashboard via le bouton + 
+added the 2 hypervisors to the dashboard using the + button
 
 <img width="1916" height="923" alt="image" src="https://github.com/user-attachments/assets/16d5b706-90fd-44d9-b250-31e65d1081b5" />
 
@@ -175,27 +175,27 @@ ajouté les 2 hyperviseurs dans le dashboard via le bouton +
 <img width="1663" height="942" alt="image" src="https://github.com/user-attachments/assets/9e221e4c-5136-414c-b676-e5fd0fb21d4a" />
 
 
-Ensuite il fallait ajouter les 2 hyp, en cliquant sur add devices et en ajoutant leurs ip `10.22.0.253` et `10.22.0.252` 
+Then we had to add the 2 hypervisors by clicking on add devices and adding their IPs `10.22.0.253` and `10.22.0.252`
 
-Seul problème on a du modifier 1 fichier sur chaque hyp pour pouvoir faire la connexion avec libreNMS 
+Only problem was that we had to modify 1 file on each hypervisor to be able to make the connection with LibreNMS
 
-Voici le rappel rapide des étapes à faire sur hyps2202 :
+Here's a quick reminder of the steps to do on hyps2202:
 
-    Connecte-toi dessus (SSH ou Console).
+    Connect to it (SSH or Console).
 
-    Installe le service :
+    Install the service:
 
 `apt install snmpd -y`
 
-Configure le fichier :
+Configure the file:
 ```
 nano /etc/snmp/snmpd.conf
 
-    Change agentAddress pour écouter partout (udp:161,udp6:[::1]:161).
+    Change agentAddress to listen everywhere (udp:161,udp6:[::1]:161).
 
-    Change rocommunity pour mettre public (sans restrictions).
-``` 
-Redémarre le service :
+    Change rocommunity to set public (without restrictions).
+```
+Restart the service:
 
 `systemctl restart snmpd`
 

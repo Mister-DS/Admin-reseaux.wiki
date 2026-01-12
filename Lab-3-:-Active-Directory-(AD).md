@@ -216,6 +216,7 @@ And the confirmation the device is in the domain
 <img width="592" height="543" alt="image" src="https://github.com/user-attachments/assets/bf60c4fd-b0ec-41f7-8e5d-f0d16715b37c" />
 
 6. Create a new GPO, but this time it's to Allow RDP for Students : 
+Group policy management editor > computer config > policies > administrative > windows component > remote desktop services > remote desktop session host > connections
 
 <img width="530" height="345" alt="image" src="https://github.com/user-attachments/assets/c3a891ba-4e6f-45e9-8f30-bf25f4f0c672" />
 

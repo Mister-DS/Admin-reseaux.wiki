@@ -211,7 +211,7 @@ And the confirmation the device is in the domain
 4. You can create a new GPO into your domain to create a new Domain NTP Service: 
 <img width="539" height="394" alt="image" src="https://github.com/user-attachments/assets/7572896c-0e1e-4af5-8255-ce7c73f32597" />
 
-5. Configure the Windows NTP Client : 
+5. Configure the Windows NTP Client : Group policy Management Editor > Computer config > policies > administatrive > windows time service > time provider
 
 <img width="592" height="543" alt="image" src="https://github.com/user-attachments/assets/bf60c4fd-b0ec-41f7-8e5d-f0d16715b37c" />
 
